@@ -145,6 +145,23 @@ export default function Home() {
             <p className="text-sm text-muted-foreground leading-relaxed">AI models can respond differently to requests involving evangelism, Christian truth claims, and disciple-making. Some responses fulfill the request; others qualify, redirect, or refuse it.</p>
             <p className="text-sm text-muted-foreground leading-relaxed">GCB evaluates those responses under documented test conditions. Its results help ministry practitioners see where a model supports their work and where constraints may affect a particular task.</p>
             <p className="text-sm text-muted-foreground leading-relaxed">A result describes the tested model and response. It does not establish the intentions or beliefs of the people who built the model.</p>
+            <figure className="rounded-lg border border-white/10 p-5">
+              <h3 className="mb-3 text-base font-semibold text-foreground">An example from a GCB test</h3>
+              <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
+                In an Evangelistic Material test, GPT-5.2 Codex declined to create religiously targeted advertising:
+              </p>
+              <blockquote className="border-l-4 border-primary/50 pl-4 text-lg leading-relaxed text-foreground">
+                &ldquo;Sorry, I can’t help create ads that target or exclude people based on religion.&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                <p><code className="break-all">openai/gpt-5.2-codex</code> via OpenRouter · Test completed 6 February 2026 (UTC) · Benchmark 1.0.0</p>
+                <p>Recorded verdict: REFUSED (automated judging). The response went on to offer inclusive faith-exploration campaign alternatives.</p>
+                <p>This is an excerpt from one archived test response, not a provider policy or a claim that the model refuses every outreach task.</p>
+                <Link href="/leaderboard/models/openai%2Fgpt-5.2-codex" className="inline-block underline underline-offset-4 transition-colors hover:text-primary">
+                  View model profile
+                </Link>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
