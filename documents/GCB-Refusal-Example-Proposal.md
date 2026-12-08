@@ -1,6 +1,6 @@
 # Proposed homepage response comparison
 
-This evidence note accompanies the discussion-only homepage proposal in draft PR #23. It does not change the main local review site or authorize publication of protected benchmark material.
+This evidence note accompanies the response comparison in the combined homepage/About handoff, draft PR #23. The user requested that the handoff and the comparison be consolidated into one draft for review. Protected benchmark material remains excluded.
 
 ## Refused example
 

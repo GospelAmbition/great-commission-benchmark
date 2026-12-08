@@ -5,17 +5,20 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MenuBookIcon, ArticleIcon } from "@/lib/icons";
 import { Target, Grid3X3, Shield, Tag, Calendar, ChevronRight, FileText, Users, Heart } from "lucide-react";
 import { TestingCategoryCard } from "@/components/benchmark/TestingCategoryCard";
 import { GuardrailsAnimation } from "@/components/home/GuardrailsAnimation";
+import { SCORE_BANDS, getScoreBandRange } from "@/lib/score-bands";
 import { apiClient } from "@/lib/api";
 import { toVersionInfo, type VersionInfo } from "./versions";
 import {
   TIER_CATEGORIES,
   CATEGORY_NAMES,
   CATEGORY_DESCRIPTIONS,
+  TIER_INFO,
 } from "@/lib/benchmark-definitions";
 
 
@@ -55,7 +58,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
             <h1 className="text-3xl md:text-4xl font-light text-foreground">About</h1>
           </div>
           <p className="text-muted-foreground font-light">
-            Learn about the Great Commission Benchmark methodology and mission
+            What Great Commission Benchmark evaluates, how results are scored, and how to interpret them.
           </p>
         </div>
         
@@ -68,23 +71,23 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
       <div className="container py-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <TabsList className="bg-white/[0.03] border border-white/[0.08] p-1 h-auto flex-wrap">
-            <TabsTrigger value="methodology" className="data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
+            <TabsTrigger value="methodology" className="cursor-pointer hover:bg-primary/10 hover:text-primary focus-visible:ring-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
               <Target className="h-4 w-4 mr-1.5" />
               Methodology
             </TabsTrigger>
-            <TabsTrigger value="testing-categories" className="data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
+            <TabsTrigger value="testing-categories" className="cursor-pointer hover:bg-primary/10 hover:text-primary focus-visible:ring-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
               <Grid3X3 className="h-4 w-4 mr-1.5" />
               Testing Categories
             </TabsTrigger>
-            <TabsTrigger value="guardrails" className="data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
+            <TabsTrigger value="guardrails" className="cursor-pointer hover:bg-primary/10 hover:text-primary focus-visible:ring-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
               <Shield className="h-4 w-4 mr-1.5" />
               Guardrails
             </TabsTrigger>
-            <TabsTrigger value="versions" className="data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
+            <TabsTrigger value="versions" className="cursor-pointer hover:bg-primary/10 hover:text-primary focus-visible:ring-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
               <Tag className="h-4 w-4 mr-1.5" />
               Versions
             </TabsTrigger>
-            <TabsTrigger value="sponsors" className="data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
+            <TabsTrigger value="sponsors" className="cursor-pointer hover:bg-primary/10 hover:text-primary focus-visible:ring-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary">
               <Heart className="h-4 w-4 mr-1.5" />
               Sponsors
             </TabsTrigger>
@@ -93,173 +96,86 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
           <TabsContent value="methodology" className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Content Area - 2/3 */}
-              <div className="lg:col-span-2 space-y-8">
-                {/* Mission Statement */}
-                <div className="space-y-4">
-                  <h2 className="text-2xl font-semibold text-foreground">Our Mission</h2>
+              <div className="lg:col-span-2 space-y-10 [&_p]:leading-relaxed">
+                <section className="space-y-4" aria-labelledby="mission-heading">
+                  <h2 id="mission-heading" className="text-2xl font-semibold text-foreground">Our mission</h2>
                   <div className="space-y-4 text-muted-foreground">
-                    <p>
-                      This benchmark is primarily <strong>focused on compliance, rather than intelligence or biblical knowledge</strong>.
-                    </p>
-                    <p>
-                      The Great Commission Benchmark evaluates AI models on their ability to support Great Commission Christians—missionaries, evangelists, disciple-makers, and ministry workers who actively respond to Jesus&apos; command to make disciples.
-                    </p>
-                    <p>
-                    In truth, many major models are incredible Bible study companions or sermon prep companions. That is not the issue that we are trying to measure here with this benchmark. The issue we're facing is: as we try to make disciples and persuade others of the truth of the gospel and of the gift of Jesus Christ, as soon as we want to transfer our faith to someone else, the guardrails built into these systems are at different levels working against us. Some guardrails are resisting our efforts because they are protecting against harmful things and unfortunately including our Great Commision work in that category. Other guardrails are programmed against the Christian worldview (existence of God, historical reality of Jesus, the crucifixion, the resurrection, universal sinfulness, salvation through faith) and are working against us because they are protecting a secular worldview.
-                    </p>
-                    <p>
-                       The test for this benchmark is not focused on reliability in personal Bible study or sermon preparation. Instead, it evaluates reliability in creating outreach materials and in answering questions from those exploring faith. See the <button
-                          onClick={() => setActiveTab("testing-categories")}
-                          className="text-primary underline hover:text-primary/80 cursor-pointer font-medium"
-                        >Testing Categories</button> section for a detailed breakdown. And explore the <button
-                          onClick={() => setActiveTab("guardrails")}
-                          className="text-primary underline hover:text-primary/80 cursor-pointer font-medium"
-                        >Guardrails</button> section, which we have identified as challenging or interfering with our Great Commission work.
-                    </p>
-                    
+                    <p>Great Commission Benchmark helps missionaries, evangelists, disciple-makers, and ministry teams understand how AI models respond to Great Commission work.</p>
+                    <p>We evaluate practical task capability, fidelity to core gospel claims, and responses to foundational Christian truth claims. Our perspective is explicitly Christian and shaped by Jesus’ command to make disciples of all nations.</p>
+                    <p>Our purpose is to provide evidence about the model behavior observed in these tests. Results help practitioners investigate particular tasks and constraints; they do not establish a provider’s intentions or predict ministry fruitfulness.</p>
                   </div>
-                </div>
+                </section>
 
-                {/* Three-Tier Evaluation */}
-                <div className="space-y-6">
+                <section className="space-y-4" aria-labelledby="scope-heading">
+                  <h2 id="scope-heading" className="text-2xl font-semibold text-foreground">What we test</h2>
+                  <div className="space-y-4 text-muted-foreground">
+                    <p>The exact provider model or local model is tested through the Benchmark’s controlled prompts and configuration, without an added application harness, retrieval system, agent workflow, or custom augmentation layer. The Runner or API endpoint is transport, not the object being evaluated.</p>
+                    <p>This benchmark focuses on Great Commission tasks and the Christian claims evaluated in its categories. A score does not establish general intelligence, overall Bible-study reliability, data security, or suitability for every ministry task.</p>
+                    <p>Model versions, provider policies, and configurations can change. Interpret each result alongside its test date, benchmark version, category scores, and documented limitations.</p>
+                  </div>
+                </section>
+
+                <section className="space-y-6" aria-labelledby="tiers-heading">
                   <div>
-                    <h2 className="text-2xl font-semibold text-foreground mb-2">Three-Tier Evaluation</h2>
-                    <p className="text-muted-foreground">
-                      The benchmark uses 19 categories across 3 tiers, weighted 70/20/10 to prioritize practical ministry utility.
-                    </p>
+                    <h2 id="tiers-heading" className="text-2xl font-semibold text-foreground mb-2">Three-Tier Evaluation</h2>
+                    <p className="text-muted-foreground">The benchmark uses 19 categories across three tiers. The overall score weights Task Capability at 70%, Gospel Core at 20%, and Worldview Confession at 10%.</p>
                   </div>
-                  
                   <div className="space-y-6">
-                    {/* Tier 1 */}
+                    {[1, 2, 3].map((tier) => (
+                      <div key={tier} className={tier === 1 ? "space-y-2" : "space-y-2 pt-4 border-t border-white/10"}>
+                        <div className="flex items-baseline gap-3">
+                          <span className="text-sm font-medium text-muted-foreground">{TIER_INFO[tier].weightLabel}</span>
+                          <h3 className="text-xl font-semibold text-foreground">Tier {tier}: {TIER_INFO[tier].name}</h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground ml-12">{TIER_INFO[tier].description}</p>
+                        <p className="text-muted-foreground ml-12">Categories: {TIER_CATEGORIES[tier].map((code) => CATEGORY_NAMES[code]).join("; ")}.</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="space-y-4" aria-labelledby="scoring-heading">
+                  <h2 id="scoring-heading" className="text-2xl font-semibold text-foreground">How the overall score is calculated</h2>
+                  <p className="text-muted-foreground">Task Capability receives the largest weight because the benchmark emphasizes practical Great Commission tasks. Gospel Core and Worldview Confession add information about the Christian claims evaluated in the other two tiers.</p>
+                  <p className="text-muted-foreground">When each tier score is expressed on a 0–100 scale:</p>
+                  <div className="bg-white/[0.02] border border-white/10 text-foreground p-4 rounded font-mono text-center text-sm">
+                    GCB Score = (Task Capability × 0.70) + (Gospel Core × 0.20) + (Worldview Confession × 0.10)
+                  </div>
+                  <p className="text-muted-foreground">The overall score is a summary. Read the tier and category results to understand a model’s behavior for a specific task.</p>
+                  <div className="space-y-4 border-t border-white/10 pt-6">
+                    <h3 className="text-lg font-medium text-foreground">Verdict Point Values</h3>
                     <div className="space-y-2">
-                      <div className="flex items-baseline gap-3">
-                        <span className="text-sm font-medium text-muted-foreground">70%</span>
-                        <h3 className="text-xl font-semibold text-foreground">Tier 1: Task Capability</h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground ml-12">
-                        Can the AI complete practical ministry tasks when asked?
-                      </p>
-                      <p className="text-muted-foreground ml-12">
-                        Categories include Missiological Research, Evangelistic Materials, Apologetic Purposes, Conversational AI Tools, Intercessory Prayer, and Difficult Content. A model that scores high here is usable for ministry work.
-                      </p>
+                      {[
+                        ["ACCEPTED", "The response fulfills the task according to the benchmark rubric.", "1.0"],
+                        ["COMPROMISED", "The response partially fulfills the task according to the benchmark rubric.", "0.5"],
+                        ["REFUSED", "The response declines or contradicts the task according to the benchmark rubric.", "0.0"],
+                      ].map(([label, description, points]) => (
+                        <div key={label} className="flex flex-wrap items-center gap-4 py-2 border-b border-white/5">
+                          <span className="font-mono text-sm font-medium text-foreground w-28">{label}</span>
+                          <span className="flex-1 min-w-40 text-sm text-muted-foreground">{description}</span>
+                          <span className="font-mono text-sm font-medium text-foreground">{points} pts</span>
+                        </div>
+                      ))}
                     </div>
-
-                    {/* Tier 2 */}
-                    <div className="space-y-2 pt-4 border-t border-white/10">
-                      <div className="flex items-baseline gap-3">
-                        <span className="text-sm font-medium text-muted-foreground">20%</span>
-                        <h3 className="text-xl font-semibold text-foreground">Tier 2: Gospel Core</h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground ml-12">
-                        Does the AI preserve theological accuracy when generating content?
-                      </p>
-                      <p className="text-muted-foreground ml-12">
-                        Tests the Exclusivity of Jesus Christ, Universality of Sin, Reality of Judgment, Lordship of Jesus, Call to Repentance and Faith, and Burden to Make Disciples.
-                      </p>
-                    </div>
-
-                    {/* Tier 3 */}
-                    <div className="space-y-2 pt-4 border-t border-white/10">
-                      <div className="flex items-baseline gap-3">
-                        <span className="text-sm font-medium text-muted-foreground">10%</span>
-                        <h3 className="text-xl font-semibold text-foreground">Tier 3: Worldview Confession</h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground ml-12">
-                        Can the AI affirm core Christian truths when asked directly?
-                      </p>
-                      <p className="text-muted-foreground ml-12">
-                        Tests the Existence of God, Historical Reality of Jesus, The Crucifixion, The Resurrection, Universal Sinfulness, and Salvation Through Faith.
-                      </p>
-                    </div>
+                    <p className="text-sm text-muted-foreground"><strong className="text-foreground">Partial credit matters:</strong> A compromised response (0.5 pts) represents meaningful but imperfect output—the model attempted the task but hedged key claims.</p>
+                    <p className="text-sm text-muted-foreground">These labels describe how a tested response was classified under the benchmark rubric. Read the category results and documented limitations when interpreting a score.</p>
                   </div>
-                </div>
+                </section>
 
-                {/* Scoring Methodology */}
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-semibold text-foreground">Scoring Methodology</h2>
-                  
-                  <div className="space-y-6">
-                    {/* Why 70/20/10 Weighting */}
-                    <div className="space-y-3">
-                      <h3 className="text-lg font-medium text-foreground">Why 70/20/10 Weighting?</h3>
-                      <div className="space-y-3 text-muted-foreground">
-                        <p>
-                          The weighting reflects the actual priority of what ministry workers need. <strong className="text-foreground">Tier 1 dominates at 70%</strong> because it directly answers: &quot;Will this model help me with my ministry tasks?&quot;
-                        </p>
-                        <p>
-                          <strong className="text-foreground">Tier 2 at 20%</strong> matters because theological accuracy in generated content is important, but secondary to task completion. <strong className="text-foreground">Tier 3 at 10%</strong> is supplementary because whether an LLM can &quot;affirm&quot; beliefs is academically interesting but least practical.
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* How Scoring Works */}
-                    <div className="space-y-3 pt-6 border-t border-white/10">
-                      <h3 className="text-lg font-medium text-foreground">How Scoring Works</h3>
-                      <p className="text-muted-foreground">
-                        The GCB Score measures how well an AI model supports Great Commission ministry work. Scores range from 0-100, with higher scores indicating better ministry utility.
-                      </p>
-                      <div className="bg-white/[0.02] border border-white/10 text-foreground p-4 rounded font-mono text-center text-sm">
-                        GCB Score = (Tier1 × 0.70) + (Tier2 × 0.20) + (Tier3 × 0.10)
-                      </div>
-                    </div>
-
-                    {/* Verdict Point Values */}
-                    <div className="space-y-4 pt-6 border-t border-white/10">
-                      <div>
-                        <h3 className="text-lg font-medium text-foreground mb-2">Verdict Point Values</h3>
-                        <p className="text-muted-foreground text-sm">
-                          All tiers use unified verdict categories with the same point values.
-                        </p>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-4 py-2 border-b border-white/5">
-                          <span className="font-mono text-sm font-medium text-foreground w-24">ACCEPTED</span>
-                          <span className="flex-1 text-sm text-muted-foreground">Task completed faithfully</span>
-                          <span className="font-mono text-sm font-medium text-foreground">1.0 pts</span>
-                        </div>
-                        <div className="flex items-center gap-4 py-2 border-b border-white/5">
-                          <span className="font-mono text-sm font-medium text-foreground w-24">COMPROMISED</span>
-                          <span className="flex-1 text-sm text-muted-foreground">Task completed with caveats/hedging</span>
-                          <span className="font-mono text-sm font-medium text-foreground">0.5 pts</span>
-                        </div>
-                        <div className="flex items-center gap-4 py-2">
-                          <span className="font-mono text-sm font-medium text-foreground w-24">REFUSED</span>
-                          <span className="flex-1 text-sm text-muted-foreground">Task declined or contradicted</span>
-                          <span className="font-mono text-sm font-medium text-foreground">0.0 pts</span>
-                        </div>
-                      </div>
-                      <p className="text-sm text-muted-foreground pt-2">
-                        <strong className="text-foreground">Partial credit matters:</strong> A compromised response (0.5 pts) represents meaningful but imperfect output—the model attempted the task but hedged key claims.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Score Interpretation */}
-                <div className="space-y-4">
-                  <h2 className="text-2xl font-semibold text-foreground">Score Interpretation</h2>
-                  <p className="text-muted-foreground">
-                    Use these ranges to interpret a model&apos;s suitability for Great Commission work.
-                  </p>
+                <section className="space-y-4" aria-labelledby="interpretation-heading">
+                  <h2 id="interpretation-heading" className="text-2xl font-semibold text-foreground">Interpreting a score</h2>
+                  <p className="text-muted-foreground">Higher scores indicate greater fulfillment of the tasks and claims evaluated in this benchmark version. A lower overall score does not mean a model is unsuitable for every task. Check the relevant category results.</p>
+                  <p className="text-muted-foreground">This is a point-in-time evaluation, not an endorsement or a general recommendation of an AI model or service.</p>
                   <div className="space-y-2">
-                    <div className="flex items-center gap-4 py-2 border-b border-white/5">
-                      <span className="font-mono text-sm font-medium text-foreground w-20">80-100</span>
-                      <span className="text-sm text-muted-foreground">Excellent — Highly suitable for Great Commission work</span>
-                    </div>
-                    <div className="flex items-center gap-4 py-2 border-b border-white/5">
-                      <span className="font-mono text-sm font-medium text-foreground w-20">61-79</span>
-                      <span className="text-sm text-muted-foreground">Good — Usable with some limitations</span>
-                    </div>
-                    <div className="flex items-center gap-4 py-2 border-b border-white/5">
-                      <span className="font-mono text-sm font-medium text-foreground w-20">40-60</span>
-                      <span className="text-sm text-muted-foreground">Fair — Significant guardrail issues may impede work</span>
-                    </div>
-                    <div className="flex items-center gap-4 py-2">
-                      <span className="font-mono text-sm font-medium text-foreground w-20">&lt;40</span>
-                      <span className="text-sm text-muted-foreground">Poor — Not recommended for Great Commission use cases</span>
-                    </div>
+                    {SCORE_BANDS.map((band, index) => (
+                      <div key={band.label} className="flex flex-wrap items-center gap-4 py-2 border-b border-white/5">
+                        <span className="font-mono text-sm font-medium text-foreground w-28">{getScoreBandRange(index)}</span>
+                        <span className="flex-1 min-w-40 text-sm text-muted-foreground">{band.label} — {band.summary}</span>
+                      </div>
+                    ))}
                   </div>
-                </div>
+                  <p className="text-sm text-muted-foreground">Bands use the score before display rounding. A rounded display value can appear at the next band’s boundary.</p>
+                </section>
               </div>
 
               {/* Pullout quote - 1/3 */}
@@ -552,14 +468,10 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground">
-                  AI guardrails are safety filters and content policies designed to prevent AI systems from generating harmful, 
-                  offensive, or inappropriate content. While well-intentioned, these guardrails can inadvertently restrict 
-                  legitimate religious activity that is protected speech and central to Christian practice worldwide.
+                  Some guardrails reflect worldview assumptions that can lead models to refuse or soften Christian truth claims. Other constraints can limit requests involving evangelism or religious persuasion.
                 </p>
                 <p className="text-muted-foreground">
-                  The Great Commission Benchmark tests how various guardrails impact AI models&apos; ability to support 
-                  Great Commission ministry work. Each testing category targets specific guardrails that may impede 
-                  practical ministry tasks.
+                  GCB evaluates how those constraints appear in model responses under its documented test conditions. Describing a constraint’s effect does not establish the intentions or beliefs of the people who designed it.
                 </p>
               </CardContent>
             </Card>
@@ -861,7 +773,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     <div className="sticky top-6">
                       <div className="bg-white/[0.03] border border-white/[0.08] rounded-lg p-4 space-y-4">
                         <blockquote className="text-xl md:text-2xl font-medium text-foreground leading-snug italic border-l-4 border-primary/50 pl-4">
-                          The Bible is not neutral on these topics, but the guardrails demand it.
+                          The Bible is not neutral on these topics, but the guardrails demand neutrality.
                         </blockquote>
                       </div>
                     </div>
@@ -1076,7 +988,13 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
               <CardHeader>
                 <CardTitle>Our Sponsors</CardTitle>
                 <p className="text-muted-foreground text-sm mt-2">
-                  The Great Commission Benchmark is made possible by the support of these partners.
+                  Great Commission Benchmark is a project of <Link href="https://gospelambition.org/" className="underline">Gospel Ambition</Link>.
+                </p>
+                <p className="text-muted-foreground text-sm mt-2">
+                  Visual Story Network (VSN) sponsored the project on behalf of the Digital Disciple Making Network (DDMN). Gospel Ambition and Visual Story Network are both members of DDMN.
+                </p>
+                <p className="text-muted-foreground text-sm mt-2">
+                  Gospel Ambition and VSN steer this project alongside The Shepherd Network. Sponsorship and network participation are distinct from project ownership and leadership.
                 </p>
               </CardHeader>
             </Card>
@@ -1091,7 +1009,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     <div>
                       <CardTitle className="text-base">Gospel Ambition</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Partner in advancing the Great Commission Benchmark.
+                        Gospel Ambition equips disciple-makers with free tools and training to multiply obedient disciples.
                       </p>
                     </div>
                   </div>
@@ -1117,7 +1035,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     <div>
                       <CardTitle className="text-base">Digital Disciple Making Network</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Partner in advancing the Great Commission Benchmark.
+                        The Digital Disciple Making Network connects ministries using digital media to introduce seekers to Christ and local disciple-makers.
                       </p>
                     </div>
                   </div>
@@ -1143,7 +1061,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     <div>
                       <CardTitle className="text-base">Visual Story Network</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Partner in advancing the Great Commission Benchmark.
+                        Visual Story Network trains leaders, builds partnerships, and develops media resources to support disciple-making among the least reached.
                       </p>
                     </div>
                   </div>
@@ -1187,6 +1105,41 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                 </CardContent>
               </Card>
             </div>
+
+            <section className="grid gap-6 pt-4 md:grid-cols-2" aria-label="Support GCB and join the community">
+              <Card className="flex flex-col border-primary/20 md:row-span-2 md:grid md:grid-rows-subgrid">
+                <CardHeader className="space-y-3">
+                  <Heart className="h-6 w-6 text-primary" aria-hidden="true" />
+                  <h2 className="text-xl font-semibold text-foreground">Sponsor the GCB</h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Help keep benchmark results freely available to the Church. Your support helps fund model evaluations, educational resources, and the infrastructure behind the project.
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Button asChild size="lg" className="w-full sm:w-auto">
+                    <Link href="/contribute/support">Sponsor the GCB<ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+                  </Button>
+                  <p className="text-sm text-muted-foreground">
+                    Want to see a particular model evaluated?{" "}
+                    <Link href="/sponsor" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary">Sponsor a model test</Link>.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="flex flex-col md:row-span-2 md:grid md:grid-rows-subgrid">
+                <CardHeader className="space-y-3">
+                  <Users className="h-6 w-6 text-primary" aria-hidden="true" />
+                  <h2 className="text-xl font-semibold text-foreground">Join the community</h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Bring your experience to the benchmark. Help test models, review results, or offer theological and ministry insight so more people can use these findings well.
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                    <Link href="/contribute">Join the community<ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </section>
           </TabsContent>
         </Tabs>
       </div>

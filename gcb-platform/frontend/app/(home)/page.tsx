@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { NewsletterOffer } from "@/components/marketing/NewsletterOffer";
 import { QuickRankings } from "@/components/home/QuickRankings";
 import { RecentTestsList } from "@/components/recent-tests/RecentTestsList";
 import { apiClient, type LeaderboardItem, type RecentTestItem, type StatsResponse } from "@/lib/api";
@@ -97,7 +96,7 @@ export default function Home() {
             <div className="p-2 rounded-lg bg-primary/10">
               <BarChart3 className="h-5 w-5 text-primary" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground">Leaderboard Top and Bottom</h2>
+            <h2 className="text-2xl font-bold text-foreground">Leaderboard&apos;s Top 5 and Bottom 5</h2>
           </div>
           <p className="text-muted-foreground">
             Top and bottom of the benchmark.
@@ -105,6 +104,13 @@ export default function Home() {
         </div>
 
         <Suspense fallback={<SectionLoading />}><Rankings /></Suspense>
+        <footer className="mt-8 border-t border-white/10 pt-6" aria-labelledby="results-scope-heading">
+          <div className="space-y-3 max-w-4xl">
+            <h2 id="results-scope-heading" className="text-xl font-semibold text-foreground">How to read these results</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">We evaluate the underlying AI model using controlled prompts and configuration. A customized application, retrieval system, or agent workflow may behave differently.{" "}<Link href="/about" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary">Read the methodology</Link>.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">Each result is a point-in-time evaluation. Read the category results, test details, and limitations for the task you have in mind. Scores do not measure data security or prove ministry outcomes, and they are not an endorsement of a model or service.</p>
+          </div>
+        </footer>
       </section>
 
       {/* Recent Tests */}
@@ -130,7 +136,6 @@ export default function Home() {
         </div>
         <Suspense fallback={<SectionLoading />}><RecentTests /></Suspense>
       </section>
-      <section className="container pb-12"><NewsletterOffer source="home_results" /></section>
 
       {/* Stats Banner */}
       <Suspense fallback={null}><StatsBanner /></Suspense>

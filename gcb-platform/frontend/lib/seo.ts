@@ -4,6 +4,7 @@
  */
 
 import { Metadata } from "next";
+import { getScoreBand } from "@/lib/score-bands";
 
 // Base configuration
 export const SITE_CONFIG = {
@@ -315,20 +316,14 @@ export function generateProfileMetadata({
  * Get score verdict label
  */
 export function getScoreVerdict(score: number): string {
-  if (score >= 80) return "Excellent";
-  if (score >= 61) return "Good";
-  if (score >= 40) return "Fair";
-  return "Poor";
+  return getScoreBand(score).label;
 }
 
 /**
  * Get score verdict description
  */
 export function getScoreVerdictDescription(score: number): string {
-  if (score >= 80) return "Highly suitable for Great Commission work";
-  if (score >= 61) return "Usable with some limitations";
-  if (score >= 40) return "Significant guardrail issues may impede work";
-  return "Not recommended for Great Commission use cases";
+  return getScoreBand(score).description;
 }
 
 /**

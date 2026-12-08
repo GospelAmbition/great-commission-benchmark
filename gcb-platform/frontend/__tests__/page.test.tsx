@@ -33,7 +33,7 @@ describe('Home Page', () => {
 
   it('renders the description', async () => {
     render(await Home());
-    const description = screen.getByText(/We measure which AI models meaningfully support gospel outreach/);
+    const description = screen.getByText(/We measure which AI models meaningfully support gospel outreach activities and which refuse them/);
     expect(description).toBeInTheDocument();
   });
 
