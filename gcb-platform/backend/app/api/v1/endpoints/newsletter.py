@@ -76,7 +76,7 @@ async def subscribe_newsletter(
         db.commit()  # Release row locks before sending the confirmation email.
         from app.services.email import EmailService
         sent = await EmailService.send_email(
-            to=email, subject="Confirm your GCB newsletter resubscription",
+            to=email, subject="Confirm your Great Commission Benchmark newsletter resubscription",
             html_content=(
                 '<p>You requested to receive the Great Commission Benchmark newsletter again.</p>'
                 f'<p><a href="{escape(link, quote=True)}">Confirm resubscription</a></p>'
@@ -96,7 +96,7 @@ async def subscribe_newsletter(
     subscriber = NewsletterSubscriber(
         email=request.email,
         source=f"website:{request.source}",
-        consent_note="Subscribed through the GCB newsletter signup form.",
+        consent_note="Subscribed through the Great Commission Benchmark newsletter signup form.",
         is_active=True
     )
     db.add(subscriber)

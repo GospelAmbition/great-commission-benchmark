@@ -127,7 +127,7 @@ export function APIKeysCard() {
           <CardTitle className="text-lg">API Keys</CardTitle>
         </div>
         <CardDescription>
-          Create keys to authenticate the GCB Runner
+          Create keys to authenticate the Great Commission Benchmark Runner
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

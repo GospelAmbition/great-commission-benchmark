@@ -134,7 +134,7 @@ export default function NewsletterPage() {
             <div className="p-2 rounded-lg bg-primary/10">
               <Mail className="h-5 w-5 text-primary" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">Get the GCB digest</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground">Get the Great Commission Benchmark digest</h1>
           </div>
           <p className="text-muted-foreground">
             {NEWSLETTER_PROMISE}
@@ -150,7 +150,7 @@ export default function NewsletterPage() {
                 <Mail className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <CardTitle>Get the GCB digest</CardTitle>
+                <CardTitle>Get the Great Commission Benchmark digest</CardTitle>
                 <CardDescription>
                   Monthly digest, plus occasional highlights on important model releases.
                 </CardDescription>

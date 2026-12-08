@@ -251,7 +251,7 @@ export default function DashboardPage() {
                         Generate an API Key
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Use the API Keys box in the right column to create an API key to authenticate the GCB Runner with your account. Enter a name for your key (e.g., "My Laptop") and click the plus button to generate it.
+                        Use the API Keys box in the right column to create an API key to authenticate the Great Commission Benchmark Runner with your account. Enter a name for your key (e.g., "My Laptop") and click the plus button to generate it.
                       </p>
                     </div>
                   </div>
@@ -264,7 +264,7 @@ export default function DashboardPage() {
                     <div className="flex-1">
                       <h3 className="font-semibold text-foreground flex items-center gap-2">
                         <Download className="h-4 w-4" />
-                        Download the GCB Runner
+                        Download the Great Commission Benchmark Runner
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">
                         Download the standalone executable for your platform. Follow directions and enable permissions — no Python required.
@@ -272,7 +272,7 @@ export default function DashboardPage() {
                       <Button asChild variant="glow" size="sm" className="mt-2">
                         <Link href="/runner">
                           <Download className="h-4 w-4 mr-2" />
-                          Download GCB Runner
+                          Download Great Commission Benchmark Runner
                         </Link>
                       </Button>
                     </div>
@@ -376,7 +376,7 @@ export default function DashboardPage() {
                         onClick={() => setUploadDialogOpen(true)}
                       >
                         <Upload className="h-4 w-4 mr-2" />
-                        Upload GCB Runner Results
+                        Upload Great Commission Benchmark Runner Results
                       </Button>
                     </div>
                   </div>
@@ -386,7 +386,7 @@ export default function DashboardPage() {
                     <Button asChild variant="outline" size="sm">
                       <Link href="/runner">
                         <ExternalLink className="h-4 w-4 mr-2" />
-                        Full GCB Runner Documentation
+                        Full Great Commission Benchmark Runner Documentation
                       </Link>
                     </Button>
                   </div>
@@ -398,7 +398,7 @@ export default function DashboardPage() {
             <Card>
               <CardHeader>
                 <CardTitle>Your Submissions</CardTitle>
-                <CardDescription>GCB Runner test results and sponsorship requests you&apos;ve submitted for review</CardDescription>
+                <CardDescription>Great Commission Benchmark Runner test results and sponsorship requests you&apos;ve submitted for review</CardDescription>
               </CardHeader>
               <CardContent>
                 {submissions.length > 0 ? (
@@ -428,7 +428,7 @@ export default function DashboardPage() {
                               </TableCell>
                               <TableCell>
                                 <Badge variant={isSponsorship ? "default" : "outline"} className="text-xs">
-                                  {isSponsorship ? "Sponsorship" : "GCB Runner"}
+                                  {isSponsorship ? "Sponsorship" : "Great Commission Benchmark Runner"}
                                 </Badge>
                               </TableCell>
                               <TableCell className="text-foreground font-medium">{submission.model_name}</TableCell>
@@ -471,7 +471,7 @@ export default function DashboardPage() {
                     </div>
                     <p className="text-foreground mb-2">No submissions yet</p>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Run the GCB Runner and upload your first test results, or sponsor a model test
+                      Run the Great Commission Benchmark Runner and upload your first test results, or sponsor a model test
                     </p>
                     <Button onClick={() => setUploadDialogOpen(true)}>
                       <Upload className="h-4 w-4 mr-2" />

@@ -15,17 +15,17 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold text-foreground">Platform</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/about" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Methodology
                 </Link>
               </li>
               <li>
-                <Link href="/categories" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/categories" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Categories
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/faq" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   FAQ
                 </Link>
               </li>
@@ -35,17 +35,17 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold text-foreground">Community</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <AuthLink href="/sponsor" className="text-muted-foreground hover:text-primary transition-colors">
+                <AuthLink href="/sponsor" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Sponsor a Model Test
                 </AuthLink>
               </li>
               <li>
-                <Link href="/contribute/support" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/contribute/support" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Support the Project
                 </Link>
               </li>
               <li>
-                <Link href="/contribute" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/contribute" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Volunteer
                 </Link>
               </li>
@@ -55,17 +55,17 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold text-foreground">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/terms" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/privacy" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/tester-agreement" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/tester-agreement" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Tester Agreement
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold text-foreground">Connect</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/contact" className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
                   Contact
                 </Link>
               </li>
@@ -93,12 +93,11 @@ export function Footer() {
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div 
-                className="h-6 px-1.5 rounded flex items-center justify-center shadow-[0_0_10px_rgba(220,38,38,0.2)]" 
+              <div
+                className="h-6 w-1.5 shrink-0 rounded shadow-[0_0_10px_rgba(220,38,38,0.2)]"
                 style={{ background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)' }}
-              >
-                <span className="text-white font-bold text-xs">GCB</span>
-              </div>
+                aria-hidden="true"
+              />
               <span className="font-medium text-foreground/80">Great Commission Benchmark</span>
             </div>
             <span className="hidden sm:inline text-muted-foreground/50">•</span>
@@ -110,7 +109,7 @@ export function Footer() {
                 href="https://gospelambition.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
+                className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
               >
                 Gospel Ambition
               </a>

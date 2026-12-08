@@ -4,7 +4,7 @@ import { buildBreadcrumbSchema, JsonLdScript } from "@/lib/structured-data";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Newsletter Signup",
-  description: "Get the GCB monthly digest of model evaluations and insights for Great Commission work, plus occasional highlights on important model releases.",
+  description: "Get the Great Commission Benchmark monthly digest of model evaluations and insights for Great Commission work, plus occasional highlights on important model releases.",
   path: "/newsletter",
   keywords: ["newsletter", "subscribe", "updates", "email"],
 });

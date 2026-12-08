@@ -52,7 +52,7 @@ def test_signup_provenance_survives_repeat_signup_and_unsubscribe(db, client, so
     sub = db.query(NewsletterSubscriber).filter_by(email="reader@example.com").one()
     original_id, original_time = sub.id, sub.subscribed_at
     assert sub.source == f"website:{source or 'newsletter_page'}"
-    assert sub.consent_note == "Subscribed through the GCB newsletter signup form."
+    assert sub.consent_note == "Subscribed through the Great Commission Benchmark newsletter signup form."
     assert sub.is_active and sub.sync_status == "pending" and original_time
 
     # A repeat signup must not replace the original opt-in provenance.
@@ -62,7 +62,7 @@ def test_signup_provenance_survives_repeat_signup_and_unsubscribe(db, client, so
     retained = db.query(NewsletterSubscriber).filter_by(email=payload["email"]).one()
     assert retained.id == original_id and retained.subscribed_at == original_time
     assert retained.source == f"website:{source or 'newsletter_page'}"
-    assert retained.consent_note == "Subscribed through the GCB newsletter signup form."
+    assert retained.consent_note == "Subscribed through the Great Commission Benchmark newsletter signup form."
     assert retained.is_active is False and retained.unsubscribed_at is not None
 
 

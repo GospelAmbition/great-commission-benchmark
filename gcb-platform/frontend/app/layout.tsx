@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: "Evaluating AI for the Great Commission",
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description: "Which AI models will actually help you make disciples? We measure task capability, gospel core fidelity, and worldview alignment. Compare AI models on the Great Commission Benchmark.",
+  description: SITE_CONFIG.description,
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: SITE_CONFIG.name, url: baseUrl }],
   creator: SITE_CONFIG.name,

@@ -80,7 +80,7 @@ function RankingRow({ item, index }: { item: Ranking; index: number }) {
     <Link
       key={item.model_id}
       href={`/leaderboard/models/${encodeURIComponent(item.model_id)}`}
-      className="group block"
+      className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <div
         className="relative rounded-lg border border-white/[0.06] bg-card hover:border-white/[0.12] hover:bg-white/[0.02] transition-all overflow-hidden"

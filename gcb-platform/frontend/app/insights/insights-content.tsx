@@ -370,7 +370,7 @@ export function InsightsContent({ initialData }: { initialData: InsightsInitialD
                     </div>
                   ) : (
                     <div className="h-48 w-full bg-gradient-to-br from-primary/10 to-white/[0.02] flex items-center justify-center">
-                      <span className="text-4xl font-bold text-primary/20">GCB</span>
+                      <span className="px-6 text-center text-xl font-semibold leading-tight text-primary/30">Great Commission Benchmark</span>
                     </div>
                   )}
                 </Link>
@@ -434,7 +434,7 @@ export function InsightsContent({ initialData }: { initialData: InsightsInitialD
                     </div>
                   ) : (
                     <div className="h-32 sm:h-auto sm:w-48 flex-shrink-0 bg-gradient-to-br from-primary/10 to-white/[0.02] flex items-center justify-center">
-                      <span className="text-2xl font-bold text-primary/20">GCB</span>
+                      <span className="px-3 text-center text-sm font-semibold leading-tight text-primary/30">Great Commission Benchmark</span>
                     </div>
                   )}
                   {/* Content */}
@@ -546,7 +546,7 @@ export function InsightsHeader() {
           Practical guides, insights, and resources for Christian missionaries and outreach workers 
           navigating AI guardrails in their ministry work.
         </p>
-        <NewsletterButton source="insights_header" className="mt-4">Get the GCB digest</NewsletterButton>
+        <NewsletterButton source="insights_header" className="mt-4">Get the Great Commission Benchmark digest</NewsletterButton>
       </div>
 
       {/* Guardrails Animation - positioned on right */}

@@ -282,7 +282,7 @@ export default function ModeratorDashboardPage() {
                 </Table>
               ) : (
                 <div className="text-center py-8">
-                  <p className="text-muted-foreground">No GCB Runner submissions in queue</p>
+                  <p className="text-muted-foreground">No Great Commission Benchmark Runner submissions in queue</p>
                 </div>
               )}
             </TabsContent>
