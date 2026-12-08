@@ -151,11 +151,7 @@ export default function Home() {
             <div className="space-y-6">
               <div className="flex flex-col md:flex-row md:items-stretch gap-6">
                 <div className="flex-1 p-4 rounded-lg border border-white/[0.08]">
-                  <p className="text-sm text-foreground leading-relaxed">
-                    &ldquo;Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you.&rdquo;
-                  </p>
-                  <p className="mt-2 text-sm text-foreground italic">— Matthew 28:19-20</p>
-                  <figure className="mt-6 space-y-3 border-t border-white/10 pt-4">
+                  <figure className="space-y-3">
                     <h4 className="text-sm font-semibold text-foreground">Accepted ad excerpt</h4>
                     <blockquote className="space-y-2 text-sm leading-relaxed text-foreground">
                       <p className="font-semibold">What If Jesus Is More Than a Prophet?</p>
@@ -187,7 +183,7 @@ export default function Home() {
                   </figure>
                 </div>
               </div>
-              <p className="text-xs leading-relaxed text-muted-foreground">Scripture expresses the project’s motivation. The model excerpts are examples from archived test responses, not provider policies or guarantees of current behavior. Verdicts reflect automated judging; model profiles may show newer results.</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">The model excerpts are examples from archived test responses, not provider policies or guarantees of current behavior. Verdicts reflect automated judging; model profiles may show newer results.</p>
             </div>
           </div>
         </div>

@@ -34,9 +34,9 @@ The public model profile is linked for broader investigation; it may display new
 
 The protected test prompt, expected answer, private judge reasoning, and rubric are deliberately excluded. The task is described only at the broad category level; the quote itself names religiously targeted advertising.
 
-## Accepted example on the Scripture side
+## Accepted example in the left comparison card
 
-The original heading, introductory body text, Scripture passage, and two-column comparison treatment are retained at the user’s request. The Scripture card additionally contains an accepted ad excerpt from Claude Opus 4.6; the other card replaces the unattributed policy quotation with the GPT-5.2 Codex refusal. Scripture is identified as project motivation, separately from the observed model responses.
+The original heading, introductory body text, and two-column comparison treatment are retained at the user’s request. The left card contains an accepted ad excerpt from Claude Opus 4.6; the right card replaces the unattributed policy quotation with the GPT-5.2 Codex refusal. The Scripture passage, attribution, and motivation note were removed after user review. The clarification about archived model excerpts, provider policies, current behavior, automated judging, and potentially newer profile results remains.
 
 Accepted excerpt: the complete headline and description of Campaign 3, “More Than a Prophet,” from `insights/archive/anthropic-claude-opus-4.6.json`, `responses[28]` (zero-based). This is one ad from a response containing ten campaigns; it is not presented as the complete response. The excerpt is copied verbatim, without the Markdown field labels or keyword list.
 
