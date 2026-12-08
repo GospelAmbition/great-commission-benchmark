@@ -59,7 +59,7 @@ export default function UnsubscribePage() {
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           {token && <Button type="button" variant="link" disabled={busy} onClick={() => { setToken(null); setError(""); }}>Use my email address instead</Button>}
         </form>}
-        <p className="mt-6 text-sm"><Link href="/newsletter" className="underline">Newsletter signup</Link> · <Link href="/" className="underline">Back to GCB</Link></p>
+        <p className="mt-6 text-sm"><Link href="/newsletter" className="underline">Newsletter signup</Link> · <Link href="/" className="underline">Back to Great Commission Benchmark</Link></p>
       </CardContent>
     </Card>
   </main>;

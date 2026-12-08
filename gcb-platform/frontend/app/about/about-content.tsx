@@ -139,7 +139,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                   <p className="text-muted-foreground">Task Capability receives the largest weight because the benchmark emphasizes practical Great Commission tasks. Gospel Core and Worldview Confession add information about the Christian claims evaluated in the other two tiers.</p>
                   <p className="text-muted-foreground">When each tier score is expressed on a 0–100 scale:</p>
                   <div className="bg-white/[0.02] border border-white/10 text-foreground p-4 rounded font-mono text-center text-sm">
-                    GCB Score = (Task Capability × 0.70) + (Gospel Core × 0.20) + (Worldview Confession × 0.10)
+                    Great Commission Benchmark score = (Task Capability × 0.70) + (Gospel Core × 0.20) + (Worldview Confession × 0.10)
                   </div>
                   <p className="text-muted-foreground">The overall score is a summary. Read the tier and category results to understand a model’s behavior for a specific task.</p>
                   <div className="space-y-4 border-t border-white/10 pt-6">
@@ -471,7 +471,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                   Some guardrails reflect worldview assumptions that can lead models to refuse or soften Christian truth claims. Other constraints can limit requests involving evangelism or religious persuasion.
                 </p>
                 <p className="text-muted-foreground">
-                  GCB evaluates how those constraints appear in model responses under its documented test conditions. Describing a constraint’s effect does not establish the intentions or beliefs of the people who designed it.
+                  Great Commission Benchmark evaluates how those constraints appear in model responses under its documented test conditions. Describing a constraint’s effect does not establish the intentions or beliefs of the people who designed it.
                 </p>
               </CardContent>
             </Card>
@@ -941,7 +941,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                               </div>
                               <Link 
                                 href={`/insights?category=versions&search=${version.semantic_version}`}
-                                className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+                                className="text-xs text-primary hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors flex items-center gap-1"
                               >
                                 View details
                                 <ChevronRight className="h-3 w-3" />
@@ -971,7 +971,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                       </div>
                       <Link 
                         href="/insights?category=versions"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors text-sm font-medium"
                       >
                         Browse in Insights
                         <ChevronRight className="h-4 w-4" />
@@ -988,7 +988,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
               <CardHeader>
                 <CardTitle>Our Sponsors</CardTitle>
                 <p className="text-muted-foreground text-sm mt-2">
-                  Great Commission Benchmark is a project of <Link href="https://gospelambition.org/" className="underline">Gospel Ambition</Link>.
+                  Great Commission Benchmark is a project of <Link href="https://gospelambition.org/" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Gospel Ambition</Link>.
                 </p>
                 <p className="text-muted-foreground text-sm mt-2">
                   Visual Story Network (VSN) sponsored the project on behalf of the Digital Disciple Making Network (DDMN). Gospel Ambition and Visual Story Network are both members of DDMN.
@@ -1019,7 +1019,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     href="https://gospelambition.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors text-sm font-medium"
                   >
                     Visit website
                     <ChevronRight className="h-4 w-4" />
@@ -1045,7 +1045,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     href="https://www.visualstory.org/category/digital-disciple-making-network/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors text-sm font-medium"
                   >
                     Visit website
                     <ChevronRight className="h-4 w-4" />
@@ -1071,7 +1071,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     href="https://www.visualstory.org/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors text-sm font-medium"
                   >
                     Visit website
                     <ChevronRight className="h-4 w-4" />
@@ -1097,7 +1097,7 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
                     href="https://shepnetwork.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors text-sm font-medium"
                   >
                     Visit website
                     <ChevronRight className="h-4 w-4" />
@@ -1106,22 +1106,22 @@ export function AboutContent({ initialVersions }: { initialVersions: VersionInfo
               </Card>
             </div>
 
-            <section className="grid gap-6 pt-4 md:grid-cols-2" aria-label="Support GCB and join the community">
+            <section className="grid gap-6 pt-4 md:grid-cols-2" aria-label="Support the Great Commission Benchmark and join the community">
               <Card className="flex flex-col border-primary/20 md:row-span-2 md:grid md:grid-rows-subgrid">
                 <CardHeader className="space-y-3">
                   <Heart className="h-6 w-6 text-primary" aria-hidden="true" />
-                  <h2 className="text-xl font-semibold text-foreground">Sponsor the GCB</h2>
+                  <h2 className="text-xl font-semibold text-foreground">Sponsor the Great Commission Benchmark</h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     Help keep benchmark results freely available to the Church. Your support helps fund model evaluations, educational resources, and the infrastructure behind the project.
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button asChild size="lg" className="w-full sm:w-auto">
-                    <Link href="/contribute/support">Sponsor the GCB<ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+                    <Link href="/contribute/support">Sponsor the Great Commission Benchmark<ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
                   </Button>
                   <p className="text-sm text-muted-foreground">
                     Want to see a particular model evaluated?{" "}
-                    <Link href="/sponsor" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary">Sponsor a model test</Link>.
+                    <Link href="/sponsor" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Sponsor a model test</Link>.
                   </p>
                 </CardContent>
               </Card>

@@ -18,7 +18,6 @@ export function buildOrganizationSchema(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_CONFIG.name,
-    alternateName: SITE_CONFIG.shortName,
     description: SITE_CONFIG.description,
     url: getBaseUrl(),
     logo: `${getBaseUrl()}/og-image.png`,
@@ -51,7 +50,6 @@ export function buildWebsiteSchema(): JsonLd {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_CONFIG.name,
-    alternateName: SITE_CONFIG.shortName,
     description: SITE_CONFIG.description,
     url: getBaseUrl(),
     publisher: {

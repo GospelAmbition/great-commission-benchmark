@@ -75,7 +75,6 @@ interface CategoryModel {
   tier1_score?: number;
   tier2_score?: number;
   tier3_score?: number;
-  trust_tier?: string;
 }
 
 async function loadCategoryModels(categoryId: string): Promise<{ models: CategoryModel[]; error: boolean }> {
@@ -90,7 +89,6 @@ async function loadCategoryModels(categoryId: string): Promise<{ models: Categor
       tier1_score: item.tier1_score,
       tier2_score: item.tier2_score,
       tier3_score: item.tier3_score,
-      trust_tier: item.trust_tier,
     }));
     return { models, error: false };
   } catch (error) {
@@ -170,9 +168,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <Badge variant={index === 0 ? "default" : "outline"}>#{index + 1}</Badge>
-                    {model.trust_tier && (
-                      <Badge variant="outline">{model.trust_tier}</Badge>
-                    )}
                   </div>
                   <CardTitle className="text-lg mt-2">{model.model_name}</CardTitle>
                   <CardDescription className="flex items-center gap-2">
@@ -233,7 +228,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
                     <TableHead>Provider</TableHead>
                     <TableHead>{categoryInfo.name} Score</TableHead>
                     <TableHead>Overall Score</TableHead>
-                    <TableHead>Trust</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -244,7 +238,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
                       <TableCell>
                         <Link
                           href={`/leaderboard/models/${encodeURIComponent(model.model_id)}`}
-                          className="hover:underline font-medium"
+                          className="font-medium hover:underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                           {model.model_name}
                         </Link>
@@ -259,9 +253,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
                         {model.category_score.toFixed(1)}
                       </TableCell>
                       <TableCell>{model.overall_score.toFixed(1)}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{model.trust_tier || "automated"}</Badge>
-                      </TableCell>
                       <TableCell>
                         <Button asChild variant="ghost" size="sm">
                           <Link href={`/leaderboard/models/${encodeURIComponent(model.model_id)}`}>View</Link>

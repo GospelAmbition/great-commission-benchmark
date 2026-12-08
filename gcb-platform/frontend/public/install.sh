@@ -27,9 +27,9 @@ MANIFEST_URL="${BASE_URL}/manifest.json"
 BINARY_NAME="gcb-runner"
 
 echo ""
-echo -e "${BLUE}╔════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║      GCB Runner Installer for macOS        ║${NC}"
-echo -e "${BLUE}╚════════════════════════════════════════════╝${NC}"
+echo -e "${BLUE}╔═════════════════════════════════════════════════════╗${NC}"
+echo -e "${BLUE}║     Great Commission Benchmark Runner for macOS     ║${NC}"
+echo -e "${BLUE}╚═════════════════════════════════════════════════════╝${NC}"
 echo ""
 
 # Check if running on macOS
@@ -106,7 +106,7 @@ DOWNLOAD_URL="${BASE_URL}/${FILENAME}"
 
 # Download the binary
 echo ""
-echo "Downloading GCB Runner..."
+echo "Downloading Great Commission Benchmark Runner..."
 DOWNLOAD_PATH="$TEMP_DIR/$FILENAME"
 
 if ! curl -fSL --progress-bar "$DOWNLOAD_URL" -o "$DOWNLOAD_PATH"; then

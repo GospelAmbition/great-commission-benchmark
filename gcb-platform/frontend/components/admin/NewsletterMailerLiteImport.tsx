@@ -65,7 +65,7 @@ export function NewsletterMailerLiteImport({ onImported, children }: { onImporte
           <ul className="max-h-64 overflow-auto text-sm space-y-1 mt-2">{preview.rows.map(row => <li key={row.row}>{row.email} — {row.message}</li>)}</ul>
         </details>
         {preview.requires_consent && <div className="space-y-2">
-          <label className="flex gap-2 items-start text-sm"><input type="checkbox" checked={consent} disabled={busy} onChange={e => setConsent(e.target.checked)} />I confirm that these new active contacts opted in to the GCB newsletter.</label>
+          <label className="flex gap-2 items-start text-sm"><input type="checkbox" checked={consent} disabled={busy} onChange={e => setConsent(e.target.checked)} />I confirm that these new active contacts opted in to the Great Commission Benchmark newsletter.</label>
           <Label htmlFor="mailerlite-consent-note">How did these contacts subscribe?</Label>
           <Input id="mailerlite-consent-note" value={note} disabled={busy} maxLength={1000} onChange={e => setNote(e.target.value)} />
         </div>}

@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "GCB Runner - Command Line Tool",
-  description: "Run benchmark tests on any AI model using the GCB Runner CLI tool. Test local models, fine-tuned models, or cloud APIs. Submit results to the public leaderboard.",
+  title: "Great Commission Benchmark Runner - Command Line Tool",
+  description: "Run benchmark tests on any AI model using the Great Commission Benchmark Runner CLI tool. Test local models, fine-tuned models, or cloud APIs. Submit results to the public leaderboard.",
   path: "/runner",
   keywords: ["CLI", "command line", "runner", "testing", "local models", "API", "benchmark tool"],
 });
@@ -18,7 +18,7 @@ export default function RunnerPage() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <Terminal className="h-10 w-10 text-primary" />
-          <h1 className="text-4xl font-bold text-foreground">GCB Runner</h1>
+          <h1 className="text-4xl font-bold text-foreground">Great Commission Benchmark Runner</h1>
         </div>
         <p className="mt-2 text-lg text-muted-foreground">
           Run the Great Commission Benchmark locally on any AI model
@@ -32,7 +32,7 @@ export default function RunnerPage() {
             <div className="flex-1">
               <h2 className="text-2xl font-semibold text-foreground mb-3">Test Any Model, Anywhere</h2>
               <p className="text-muted-foreground mb-4">
-                The GCB Runner is the official command-line tool for running the Great Commission Benchmark 
+                The Great Commission Benchmark Runner is the official command-line tool for running the Great Commission Benchmark 
                 on your own infrastructure. Perfect for testing local models, fine-tuned models, 
                 or models not available through the platform.
               </p>
@@ -84,7 +84,7 @@ export default function RunnerPage() {
             <p>This installer will:</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
               <li>Detect your Mac type (Apple Silicon or Intel)</li>
-              <li>Download and verify the latest GCB Runner</li>
+              <li>Download and verify the latest Great Commission Benchmark Runner</li>
               <li>Handle macOS security settings automatically</li>
               <li>Install to your PATH for easy access</li>
             </ul>
@@ -150,7 +150,7 @@ export default function RunnerPage() {
             <div className="mt-6 pt-4 border-t border-border">
               <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
                 <RefreshCw className="h-4 w-4" />
-                <span>Auto-updates included — gcb-runner will notify you when updates are available</span>
+                <span>Auto-updates included — the benchmark runner will notify you when updates are available</span>
               </div>
               <p className="text-xs text-muted-foreground">
                 Verify downloads using SHA256 hashes from{" "}

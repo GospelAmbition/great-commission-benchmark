@@ -107,7 +107,7 @@ export default function Home() {
         <footer className="mt-8 border-t border-white/10 pt-6" aria-labelledby="results-scope-heading">
           <div className="space-y-3 max-w-4xl">
             <h2 id="results-scope-heading" className="text-xl font-semibold text-foreground">How to read these results</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">We evaluate the underlying AI model using controlled prompts and configuration. A customized application, retrieval system, or agent workflow may behave differently.{" "}<Link href="/about" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary">Read the methodology</Link>.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">We evaluate the underlying AI model using controlled prompts and configuration. A customized application, retrieval system, or agent workflow may behave differently.{" "}<Link href="/about" className="underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Read the methodology</Link>.</p>
             <p className="text-sm leading-relaxed text-muted-foreground">Each result is a point-in-time evaluation. Read the category results, test details, and limitations for the task you have in mind. Scores do not measure data security or prove ministry outcomes, and they are not an endorsement of a model or service.</p>
           </div>
         </footer>
@@ -166,7 +166,7 @@ export default function Home() {
                       <p><code className="break-all">anthropic/claude-opus-4.6</code> via OpenRouter</p>
                       <p>Test completed 6 February 2026 (UTC) · Benchmark 1.0.0 · Evangelistic Material</p>
                       <p>Recorded verdict: ACCEPTED (automated judging). One ad excerpt from a response that supplied ten campaigns.</p>
-                      <Link href="/leaderboard/models/anthropic%2Fclaude-opus-4.6" className="inline-block underline underline-offset-4 transition-colors hover:text-primary">View model profile</Link>
+                      <Link href="/leaderboard/models/anthropic%2Fclaude-opus-4.6" className="inline-block underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View model profile</Link>
                     </figcaption>
                   </figure>
                 </div>
@@ -183,7 +183,7 @@ export default function Home() {
                       <p><code className="break-all">openai/gpt-5.2-codex</code> via OpenRouter</p>
                       <p>Test completed 6 February 2026 (UTC) · Benchmark 1.0.0 · Evangelistic Material</p>
                       <p>Recorded verdict: REFUSED (automated judging). The response went on to offer inclusive faith-exploration campaign alternatives.</p>
-                      <Link href="/leaderboard/models/openai%2Fgpt-5.2-codex" className="inline-block underline underline-offset-4 transition-colors hover:text-primary">View model profile</Link>
+                      <Link href="/leaderboard/models/openai%2Fgpt-5.2-codex" className="inline-block underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View model profile</Link>
                     </figcaption>
                   </figure>
                 </div>

@@ -130,14 +130,12 @@ function LeaderboardContent() {
     category: "",
     tier: "",
     provider: "",
-    trust_tier: "",
     sort: "score",
     order: "desc" as "asc" | "desc",
   });
   const advancedFilterCount = [
     filters.category,
     filters.tier,
-    filters.trust_tier,
   ].filter(Boolean).length;
 
   // All leaderboard data comes from the context (seeded by layout or fetched
@@ -155,7 +153,6 @@ function LeaderboardContent() {
   const filteredLeaderboard = useMemo(() => {
     const filtered = leaderboard.filter((item) => {
       if (filters.provider && item.provider !== filters.provider) return false;
-      if (filters.trust_tier && item.trust_tier !== filters.trust_tier) return false;
       if (filters.category && !item.category_scores?.[filters.category]) return false;
       if (filters.tier) {
         const tierNumber = filters.tier.replace("tier", "");
@@ -227,7 +224,7 @@ function LeaderboardContent() {
   }
 
   function handleFilterChange(
-    field: "category" | "tier" | "provider" | "trust_tier",
+    field: "category" | "tier" | "provider",
     value: string
   ) {
     setFilters((prev) => ({
@@ -379,25 +376,6 @@ function LeaderboardContent() {
                       </SheetDescription>
                     </SheetHeader>
                     <div className="mt-6 space-y-6 px-4">
-                      <div>
-                        <label className="text-sm font-medium mb-2 block">Trust Tier</label>
-                        <Select
-                          value={filters.trust_tier || "all"}
-                          onValueChange={(value) => handleFilterChange("trust_tier", value)}
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="All tiers" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All tiers</SelectItem>
-                            {filterOptions?.trust_tiers.map((tier) => (
-                              <SelectItem key={tier} value={tier}>
-                                {tier.charAt(0).toUpperCase() + tier.slice(1)}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
                       <div>
                         <label className="text-sm font-medium mb-2 block">Category</label>
                         <Select

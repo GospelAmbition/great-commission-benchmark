@@ -21,7 +21,9 @@ export async function GET() {
 
 ## About
 
-The Great Commission Benchmark (GCB) is a pioneering benchmark to evaluate AI models for Great Commission work. We measure how effectively AI language models can support missionaries, evangelists, disciple-makers, and ministry workers who actively respond to Jesus' command to make disciples.
+Great Commission Benchmark helps missionaries, evangelists, disciple-makers, and ministry teams understand how AI models respond to Great Commission work. We measure which AI models meaningfully support gospel outreach activities and which refuse them.
+
+We evaluate practical task capability, fidelity to core gospel claims, and responses to foundational Christian truth claims. Our perspective is explicitly Christian and shaped by Jesus' command to make disciples of all nations. Results describe the model behavior observed in these tests. They do not establish a provider's intentions or predict ministry fruitfulness.
 
 ## The Problem We're Solving
 
@@ -85,9 +87,7 @@ The benchmark data is available through our public API:
 
 ## Technical Details
 
-- Framework: Next.js 14 (App Router)
-- Data Source: PostgreSQL with real-time model evaluations
-- Updates: Continuous as new models are tested
+- Data source: PostgreSQL, updated as new models are tested
 
 ## License
 

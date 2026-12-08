@@ -69,7 +69,7 @@ export function RelatedArticles({
                 </div>
               ) : (
                 <div className="w-20 h-14 rounded-md flex-shrink-0 bg-gradient-to-br from-primary/10 to-white/[0.02] flex items-center justify-center">
-                  <span className="text-xs font-bold text-primary/30">GCB</span>
+                  <span className="px-1 text-center text-[10px] font-semibold leading-tight text-primary/40">Benchmark</span>
                 </div>
               )}
               <div className="flex-1 min-w-0">

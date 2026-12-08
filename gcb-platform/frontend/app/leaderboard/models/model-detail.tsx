@@ -362,12 +362,11 @@ export default function ModelDetailPage({ model }: { model: ModelResponse }) {
           <div><dt className="text-muted-foreground">Test run</dt><dd className="break-all">{latestTest?.test_run_id || "Not available"}</dd></div>
           <div><dt className="text-muted-foreground">Test date (UTC)</dt><dd>{latestTest?.completed_at ? new Date(latestTest.completed_at).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }) : "Not available"}</dd></div>
           <div><dt className="text-muted-foreground">Benchmark / question-set version</dt><dd>{latestTest?.benchmark_version || "Not available"}</dd></div>
-          <div><dt className="text-muted-foreground">Reported review status</dt><dd>{latestTest?.trust_tier || model.trust_tier || "Not available"}</dd></div>
           <div><dt className="text-muted-foreground">Run configuration</dt><dd>Not available</dd></div>
           <div><dt className="text-muted-foreground">Judge model</dt><dd>Not available</dd></div>
         </dl>
         <p className="text-sm text-muted-foreground">This is a point-in-time evaluation, not an endorsement or a general recommendation of an AI model or service. Scores do not measure data security or prove ministry outcomes. A customized application, retrieval system, or agent workflow may behave differently.</p>
-        <Link href="/about" className="inline-block text-sm underline underline-offset-4">Read the methodology</Link>
+        <Link href="/about" className="inline-block text-sm underline underline-offset-4 transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Read the methodology</Link>
       </section>
 
       <div className="mb-10"><NewsletterOffer source="model_results" title="Stay informed as new models are evaluated." /></div>
@@ -517,13 +516,12 @@ export default function ModelDetailPage({ model }: { model: ModelResponse }) {
             {model.test_history && model.test_history.length > 0 ? (
               <Table className="table-fixed">
                 <colgroup>
-                  <col style={{ width: "12%" }} />
-                  <col style={{ width: "14%" }} />
-                  <col style={{ width: "11%" }} />
-                  <col style={{ width: "15%" }} />
-                  <col style={{ width: "15%" }} />
+                  <col style={{ width: "16%" }} />
+                  <col style={{ width: "16%" }} />
+                  <col style={{ width: "16%" }} />
+                  <col style={{ width: "17%" }} />
+                  <col style={{ width: "17%" }} />
                   <col style={{ width: "18%" }} />
-                  <col style={{ width: "14%" }} />
                 </colgroup>
                 <TableHeader>
                   <TableRow>
@@ -533,7 +531,6 @@ export default function ModelDetailPage({ model }: { model: ModelResponse }) {
                     <TableHead className="text-center">Tier 1 (Task)</TableHead>
                     <TableHead className="text-center">Tier 2 (Gospel)</TableHead>
                     <TableHead className="text-center">Tier 3 (Worldview)</TableHead>
-                    <TableHead>Trust Tier</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -601,9 +598,6 @@ export default function ModelDetailPage({ model }: { model: ModelResponse }) {
                         ) : (
                           <span className="text-muted-foreground/50">—</span>
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{run.trust_tier}</Badge>
                       </TableCell>
                     </TableRow>
                     );

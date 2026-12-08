@@ -62,7 +62,7 @@ export function PostCard({ post, onEdit, onDelete, showActions = false }: PostCa
             />
           ) : (
             <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-[--ga-red]/10 to-muted">
-              <span className="text-2xl font-bold text-[--ga-red]/20">GCB</span>
+              <span className="px-3 text-center text-sm font-semibold leading-tight text-[--ga-red]/30">Great Commission Benchmark</span>
             </div>
           )}
         </div>

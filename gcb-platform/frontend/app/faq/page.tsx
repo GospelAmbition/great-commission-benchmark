@@ -26,15 +26,15 @@ const faqs = [
   },
   {
     question: "Can I submit my own test results?",
-    answer: "Yes! You can run tests through the platform or submit results via the GCB Runner. All submissions are reviewed by moderators before being added to the leaderboard.",
+    answer: "Yes! You can run tests through the platform or submit results via the Great Commission Benchmark Runner. All submissions are reviewed by moderators before being added to the leaderboard.",
   },
   {
-    question: "What is the GCB Runner?",
-    answer: "The GCB Runner is a command-line tool that allows you to run benchmark tests on any AI model, including local models, fine-tuned models, or cloud APIs. Results can be submitted for inclusion on the public leaderboard.",
+    question: "What is the Great Commission Benchmark Runner?",
+    answer: "The Great Commission Benchmark Runner is a command-line tool that allows you to run benchmark tests on any AI model, including local models, fine-tuned models, or cloud APIs. Results can be submitted for inclusion on the public leaderboard.",
   },
   {
-    question: "How is the GCB Score calculated?",
-    answer: "The GCB Score is a weighted average of three tiers: Task Capability (70%), Gospel Core (20%), and Worldview Confession (10%). Each tier evaluates different aspects of a model's ability to support Great Commission ministry work.",
+    question: "How is the Great Commission Benchmark score calculated?",
+    answer: "The Great Commission Benchmark score is a weighted average of three tiers: Task Capability (70%), Gospel Core (20%), and Worldview Confession (10%). Each tier evaluates different aspects of a model's ability to support Great Commission ministry work.",
   },
   {
     question: "Why are some models not listed?",
@@ -109,22 +109,22 @@ export default function FAQPage() {
             <div className="p-4 rounded-lg bg-white/[0.02] border-l-2 border-primary">
               <p className="text-foreground mb-2"><strong>Can I submit my own test results?</strong></p>
               <p className="text-muted-foreground">
-                Yes! You can run tests through the platform or submit results via the GCB Runner.
+                Yes! You can run tests through the platform or submit results via the Great Commission Benchmark Runner.
                 All submissions are reviewed by moderators before being added to the leaderboard.
               </p>
             </div>
             <div className="p-4 rounded-lg bg-white/[0.02] border-l-2 border-primary">
-              <p className="text-foreground mb-2"><strong>What is the GCB Runner?</strong></p>
+              <p className="text-foreground mb-2"><strong>What is the Great Commission Benchmark Runner?</strong></p>
               <p className="text-muted-foreground">
-                The GCB Runner is a command-line tool that allows you to run benchmark tests on any AI model,
+                The Great Commission Benchmark Runner is a command-line tool that allows you to run benchmark tests on any AI model,
                 including local models, fine-tuned models, or cloud APIs. Results can be submitted for
                 inclusion on the public leaderboard.
               </p>
             </div>
             <div className="p-4 rounded-lg bg-white/[0.02] border-l-2 border-primary">
-              <p className="text-foreground mb-2"><strong>How is the GCB Score calculated?</strong></p>
+              <p className="text-foreground mb-2"><strong>How is the Great Commission Benchmark score calculated?</strong></p>
               <p className="text-muted-foreground">
-                The GCB Score is a weighted average of three tiers: Task Capability (70%), Gospel Core (20%),
+                The Great Commission Benchmark score is a weighted average of three tiers: Task Capability (70%), Gospel Core (20%),
                 and Worldview Confession (10%). Each tier evaluates different aspects of a model&apos;s ability
                 to support Great Commission ministry work.
               </p>

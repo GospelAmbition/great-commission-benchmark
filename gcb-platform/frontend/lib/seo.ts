@@ -9,8 +9,7 @@ import { getScoreBand } from "@/lib/score-bands";
 // Base configuration
 export const SITE_CONFIG = {
   name: "Great Commission Benchmark",
-  shortName: "GCB",
-  description: "Evaluating AI models on their ability to support Great Commission Christians—missionaries, evangelists, disciple-makers, and ministry workers.",
+  description: "Great Commission Benchmark measures which AI models meaningfully support gospel outreach activities and which refuse them.",
   url: process.env.NEXT_PUBLIC_SITE_URL || process.env.AUTH_URL || "https://greatcommissionbenchmark.ai",
   locale: "en_US",
   twitterHandle: "@gcbenchmark",

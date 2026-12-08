@@ -45,10 +45,10 @@ export function NewsletterButton({ source, children = "Subscribe", variant = "de
   </Button>;
 }
 
-export function NewsletterOffer({ source, title = "Get the GCB digest", compact = false }: { source: NewsletterSource; title?: string; compact?: boolean }) {
+export function NewsletterOffer({ source, title = "Get the Great Commission Benchmark digest", compact = false }: { source: NewsletterSource; title?: string; compact?: boolean }) {
   const pathname = usePathname();
   if (pathname === "/newsletter" && source === "footer") return null;
-  return <aside aria-label="GCB newsletter" className={`rounded-xl border border-primary/20 bg-primary/5 ${compact ? "p-4" : "p-6 md:p-8"} flex flex-col sm:flex-row sm:items-center justify-between gap-5`}>
+  return <aside aria-label="Great Commission Benchmark newsletter" className={`rounded-xl border border-primary/20 bg-primary/5 ${compact ? "p-4" : "p-6 md:p-8"} flex flex-col sm:flex-row sm:items-center justify-between gap-5`}>
     <div className="min-w-0 max-w-2xl">
       <h2 className="text-lg font-semibold text-foreground">{title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{NEWSLETTER_PROMISE}</p>

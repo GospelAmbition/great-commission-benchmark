@@ -156,7 +156,7 @@ export default function VolunteerPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">
-            Use our GCB Runner to run benchmark tests on any AI model—including local models, 
+            Use our Great Commission Benchmark Runner to run benchmark tests on any AI model—including local models, 
             fine-tuned models, or cloud APIs. Your results will be reviewed by moderators 
             and added to the public leaderboard.
           </p>
@@ -169,7 +169,7 @@ export default function VolunteerPage() {
             </Button>
             <Button asChild variant="outline">
               <Link href="/runner">
-                Learn About GCB Runner →
+                Learn About Great Commission Benchmark Runner →
               </Link>
             </Button>
           </div>

@@ -35,7 +35,7 @@ export function HomeHero() {
               We measure which AI models meaningfully support gospel outreach activities and which refuse them.
             </p>
             <div className="flex flex-wrap gap-3">
-            <NewsletterButton source="home_hero" size="lg">Get the GCB digest</NewsletterButton>
+            <NewsletterButton source="home_hero" size="lg">Get the Great Commission Benchmark digest</NewsletterButton>
             <Button asChild variant="outline" size="lg" className="text-base px-8">
               <Link href="/leaderboard">
                 View the full leaderboard

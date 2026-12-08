@@ -59,7 +59,7 @@ export function BenchmarkLegendModal({
       <SheetTrigger asChild>{trigger || defaultTrigger}</SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="text-xl">GCB Benchmark Categories</SheetTitle>
+          <SheetTitle className="text-xl">Great Commission Benchmark categories</SheetTitle>
           <SheetDescription>
             The Great Commission Benchmark evaluates AI models across 19 categories in 3 tiers,
             weighted to prioritize practical ministry utility.
@@ -91,7 +91,7 @@ export function BenchmarkLegendModal({
               <strong className="text-foreground">Score Formula:</strong>
             </p>
             <div className="bg-white/5 border border-white/10 rounded-lg p-3 font-mono text-sm text-center text-foreground">
-              GCB Score = (Tier 1 × 0.70) + (Tier 2 × 0.20) + (Tier 3 × 0.10)
+              Great Commission Benchmark score = (Tier 1 × 0.70) + (Tier 2 × 0.20) + (Tier 3 × 0.10)
             </div>
           </div>
         </div>

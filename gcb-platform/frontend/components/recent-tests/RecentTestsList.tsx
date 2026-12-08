@@ -42,7 +42,7 @@ function ModelDetails({ item }: { item: RecentTestItem }) {
     <div className="min-w-0 whitespace-normal [overflow-wrap:anywhere]">
       <Link
         href={modelHref}
-        className="font-semibold text-foreground transition-colors hover:text-primary"
+        className="font-semibold text-foreground transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {getDisplayModelName(item.model.name, item.model.model_id)}
       </Link>
@@ -54,7 +54,6 @@ function ModelDetails({ item }: { item: RecentTestItem }) {
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         Benchmark / question-set version: {item.test_run.question_set_version || "Not available"}
-        {" · "}Reported review status: {item.test_run.trust_tier || "Not available"}
       </p>
       {item.model.description && (
         <p className="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">

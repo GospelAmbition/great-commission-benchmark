@@ -41,7 +41,7 @@ export default async function OGImage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoUrl}
-            alt="GCB Logo"
+            alt="Great Commission Benchmark logo"
             width={140}
             height={140}
             style={{

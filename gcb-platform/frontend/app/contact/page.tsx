@@ -270,7 +270,7 @@ export default function ContactPage() {
             <div className="flex items-start gap-3">
               <div className="mt-0.5 w-1.5 h-1.5 rounded-full bg-primary" />
               <p className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">Technical Questions:</span> Help with the GCB Runner, benchmark methodology, or platform features
+                <span className="font-medium text-foreground">Technical Questions:</span> Help with the Great Commission Benchmark Runner, benchmark methodology, or platform features
               </p>
             </div>
             <div className="flex items-start gap-3">
