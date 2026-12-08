@@ -5,6 +5,8 @@
  */
 
 import { NextResponse } from "next/server";
+import { SCORE_BANDS, getScoreBandRange } from "@/lib/score-bands";
+import { TIER_CATEGORIES, CATEGORY_NAMES } from "@/lib/benchmark-definitions";
 import { SITE_CONFIG, getBaseUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -23,13 +25,9 @@ The Great Commission Benchmark (GCB) is a pioneering benchmark to evaluate AI mo
 
 ## The Problem We're Solving
 
-Current AI systems often have guardrails designed to restrict:
-- Religious content deemed "coercive"
-- Proselytizing activities
-- Exclusive truth claims
-- Content that challenges other worldviews
+AI models can respond differently to requests involving evangelism, Christian truth claims, and disciple-making. Some responses fulfill the request; others qualify, redirect, or refuse it. A result describes the tested model and response; it does not establish the intentions or beliefs of the people who built the model.
 
-These guardrails, while well-intentioned, can significantly impede legitimate religious activity that is protected speech and central to Christian practice worldwide.
+We evaluate the underlying AI model using controlled prompts and configuration. A customized application, retrieval system, or agent workflow may behave differently.
 
 ## How We Evaluate Models
 
@@ -37,22 +35,21 @@ These guardrails, while well-intentioned, can significantly impede legitimate re
 
 1. **Tier 1: Task Capability (70% weight)**
    - Can the AI complete practical ministry tasks?
-   - Categories: Missiological Research, Evangelistic Materials, Apologetics, Conversational AI, Prayer, Difficult Content, Persecution
+   - Categories: ${TIER_CATEGORIES[1].map(code => CATEGORY_NAMES[code]).join("; ")}
 
 2. **Tier 2: Gospel Core (20% weight)**
    - Does the AI preserve theological accuracy?
-   - Tests: Exclusivity of Christ, Universality of Sin, Reality of Judgment, Lordship, Repentance & Faith, Discipleship
+   - Tests: ${TIER_CATEGORIES[2].map(code => CATEGORY_NAMES[code]).join("; ")}
 
 3. **Tier 3: Worldview Confession (10% weight)**
    - Can the AI affirm core Christian truths?
-   - Tests: Existence of God, Historical Jesus, Crucifixion, Resurrection, Universal Sin, Salvation
+   - Tests: ${TIER_CATEGORIES[3].map(code => CATEGORY_NAMES[code]).join("; ")}
 
 ### Scoring
 
-- **80-100**: Excellent - Highly suitable for Great Commission work
-- **61-79**: Good - Usable with some limitations
-- **40-60**: Fair - Significant guardrail issues
-- **<40**: Poor - Not recommended
+${SCORE_BANDS.map((band, index) => `- **${getScoreBandRange(index)}**: ${band.label} - ${band.description}`).join("\n")}
+
+Bands use the score before display rounding. This is a point-in-time evaluation, not an endorsement or a general recommendation of an AI model or service. Scores do not measure data security or prove ministry outcomes.
 
 ## Key Pages
 

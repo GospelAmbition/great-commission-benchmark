@@ -66,10 +66,10 @@ export function Header() {
         <nav className="hidden xl:flex items-center space-x-1 text-sm font-medium" aria-label="Main navigation">
           <Link
             href="/"
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             Home
@@ -78,50 +78,50 @@ export function Header() {
             href="/leaderboard"
             onMouseEnter={prefetchLeaderboardPage}
             onFocus={prefetchLeaderboardPage}
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/leaderboard")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             Leaderboard
           </Link>
           <Link
             href="/recent-tests"
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/recent-tests")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             Recent Tests
           </Link>
           <Link
             href="/categories"
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/categories")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             Categories
           </Link>
           <Link
             href="/insights"
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/insights")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             Insights
           </Link>
           <Link
             href="/about"
-            className={`px-3 py-2 rounded-md transition-all ${
+            className={`px-3 py-2 rounded-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive("/about")
                 ? "text-primary bg-primary/10 font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             About
@@ -135,7 +135,7 @@ export function Header() {
             variant="ghost"
             size="icon"
             onClick={() => setSearchOpen(true)}
-            className="hidden md:flex h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-white/5"
+            className="hidden md:flex h-8 w-8 text-muted-foreground hover:text-primary hover:bg-primary/10"
             aria-label="Search models and providers"
           >
             <SearchIcon className="h-4 w-4" />
@@ -211,7 +211,7 @@ export function Header() {
           {/* Mobile Menu */}
           <Sheet>
             <SheetTrigger asChild className="xl:hidden">
-              <Button variant="ghost" size="icon" aria-label="Open navigation menu" className="text-foreground hover:bg-white/5">
+              <Button variant="ghost" size="icon" aria-label="Open navigation menu" className="text-foreground hover:text-primary hover:bg-primary/10">
                 <MenuIcon className="h-5 w-5" aria-hidden="true" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
@@ -222,10 +222,10 @@ export function Header() {
               <nav className="flex flex-col space-y-2 mt-8" aria-label="Mobile navigation">
                 <Link
                   href="/"
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/") 
                       ? "text-primary bg-primary/10 border-l-2 border-primary" 
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   Home
@@ -234,50 +234,50 @@ export function Header() {
                   href="/leaderboard"
                   onMouseEnter={prefetchLeaderboardPage}
                   onFocus={prefetchLeaderboardPage}
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/leaderboard") 
                       ? "text-primary bg-primary/10 border-l-2 border-primary" 
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   Leaderboard
                 </Link>
                 <Link
                   href="/recent-tests"
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/recent-tests")
                       ? "text-primary bg-primary/10 border-l-2 border-primary"
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   Recent Tests
                 </Link>
                 <Link
                   href="/categories"
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/categories") 
                       ? "text-primary bg-primary/10 border-l-2 border-primary" 
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   Categories
                 </Link>
                 <Link
                   href="/insights"
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/insights") 
                       ? "text-primary bg-primary/10 border-l-2 border-primary" 
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   Insights
                 </Link>
                 <Link
                   href="/about"
-                  className={`text-base font-medium transition-all px-4 py-2.5 rounded-lg ${
+                  className={`text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg ${
                     isActive("/about") 
                       ? "text-primary bg-primary/10 border-l-2 border-primary" 
-                      : "text-foreground hover:bg-white/5"
+                      : "text-foreground hover:text-primary hover:bg-primary/10"
                   }`}
                 >
                   About
@@ -288,14 +288,14 @@ export function Header() {
                     <div className="h-px bg-white/10 my-2" />
                     <Link
                       href="/dashboard"
-                      className="text-base font-medium transition-all px-4 py-2.5 rounded-lg text-foreground hover:bg-white/5"
+                      className="text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg text-foreground hover:text-primary hover:bg-primary/10"
                     >
                       Dashboard
                     </Link>
                     {isModerator && (
                       <Link
                         href="/moderator"
-                        className="text-base font-medium transition-all px-4 py-2.5 rounded-lg text-foreground hover:bg-white/5"
+                        className="text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg text-foreground hover:text-primary hover:bg-primary/10"
                       >
                         Moderator Panel
                       </Link>
@@ -303,7 +303,7 @@ export function Header() {
                     {canManageBlog && (
                       <Link
                         href="/blog-manager"
-                        className="text-base font-medium transition-all px-4 py-2.5 rounded-lg text-foreground hover:bg-white/5"
+                        className="text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg text-foreground hover:text-primary hover:bg-primary/10"
                       >
                         Blog Management
                       </Link>
@@ -311,7 +311,7 @@ export function Header() {
                     {canViewBenchmark && (
                       <Link
                         href="/benchmark"
-                        className="text-base font-medium transition-all px-4 py-2.5 rounded-lg text-foreground hover:bg-white/5"
+                        className="text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg text-foreground hover:text-primary hover:bg-primary/10"
                       >
                         Benchmark Development
                       </Link>
@@ -319,7 +319,7 @@ export function Header() {
                     {isAdmin && (
                       <Link
                         href="/admin"
-                        className="text-base font-medium transition-all px-4 py-2.5 rounded-lg text-foreground hover:bg-white/5"
+                        className="text-base font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary px-4 py-2.5 rounded-lg text-foreground hover:text-primary hover:bg-primary/10"
                       >
                         Admin Dashboard
                       </Link>

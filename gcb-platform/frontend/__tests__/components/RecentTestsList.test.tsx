@@ -50,4 +50,15 @@ describe('RecentTestsList', () => {
     const failed = renderToStaticMarkup(<RecentTestsList items={[]} error="Could not load tests." />);
     expect(failed).toContain('Could not load tests.');
   });
+
+  it('shows the actual version and status, with missing status explicitly unavailable', () => {
+    const missing = renderToStaticMarkup(<RecentTestsList items={[item]} />);
+    expect(missing).toContain('Benchmark / question-set version: 2.0');
+    expect(missing).toContain('Reported review status: Not available');
+    const automated = renderToStaticMarkup(<RecentTestsList items={[{
+      ...item, test_run: { ...item.test_run, trust_tier: 'automated' },
+    }]} />);
+    expect(automated).toContain('Reported review status: automated');
+    expect(automated).not.toContain('Reported review status: validated');
+  });
 });

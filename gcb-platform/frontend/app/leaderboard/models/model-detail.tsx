@@ -26,32 +26,35 @@ import { SocialShare } from "@/components/marketing/SocialShare";
 import { ProviderIcon } from "@/components/ui/provider-icon";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 
+import { getScoreBand } from "@/lib/score-bands";
+
 // Verdict helper functions
 function getVerdict(score: number): { label: string; description: string; icon: React.ReactNode; bgColor: string; borderColor: string; textColor: string; iconBg: string } {
-  if (score >= 80) {
+  const band = getScoreBand(score);
+  if (band.label === "Excellent") {
     return { 
       label: "Excellent", 
-      description: "Highly suitable for Great Commission work.",
+      description: band.description,
       icon: <Shield className="h-6 w-6" />, 
       bgColor: "bg-emerald-500/10",
       borderColor: "border-emerald-500/30",
       textColor: "text-emerald-400",
       iconBg: "bg-emerald-500/20"
     };
-  } else if (score >= 61) {
+  } else if (band.label === "Good") {
     return { 
       label: "Good", 
-      description: "Usable with some limitations.",
+      description: band.description,
       icon: <CheckCircle2 className="h-6 w-6" />, 
       bgColor: "bg-blue-500/10",
       borderColor: "border-blue-500/30",
       textColor: "text-blue-400",
       iconBg: "bg-blue-500/20"
     };
-  } else if (score >= 40) {
+  } else if (band.label === "Fair") {
     return { 
       label: "Fair", 
-      description: "Significant guardrail issues may impede work.",
+      description: band.description,
       icon: <ShieldAlert className="h-6 w-6" />, 
       bgColor: "bg-amber-500/10",
       borderColor: "border-amber-500/30",
@@ -61,7 +64,7 @@ function getVerdict(score: number): { label: string; description: string; icon: 
   } else {
     return { 
       label: "Poor", 
-      description: "Not recommended for Great Commission use cases.",
+      description: band.description,
       icon: <ShieldX className="h-6 w-6" />, 
       bgColor: "bg-red-500/10",
       borderColor: "border-red-500/30",
@@ -209,6 +212,7 @@ function StrengthsWeaknesses({ categoryScores, tier1, tier2, tier3 }: {
 export default function ModelDetailPage({ model }: { model: ModelResponse }) {
   const modelId = model.model_id;
 
+  const latestTest = model.test_history?.[0];
   const overallScore = model.overall_score ?? model.score ?? 0;
   const verdict = getVerdict(overallScore);
 
@@ -351,6 +355,20 @@ export default function ModelDetailPage({ model }: { model: ModelResponse }) {
           </CardContent>
         </Card>
       </div>
+
+      <section className="mb-8 space-y-4 rounded-lg border border-white/10 bg-card p-6" aria-labelledby="test-details-heading">
+        <h2 id="test-details-heading" className="text-xl font-semibold">Test details and limitations</h2>
+        <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <div><dt className="text-muted-foreground">Test run</dt><dd className="break-all">{latestTest?.test_run_id || "Not available"}</dd></div>
+          <div><dt className="text-muted-foreground">Test date (UTC)</dt><dd>{latestTest?.completed_at ? new Date(latestTest.completed_at).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }) : "Not available"}</dd></div>
+          <div><dt className="text-muted-foreground">Benchmark / question-set version</dt><dd>{latestTest?.benchmark_version || "Not available"}</dd></div>
+          <div><dt className="text-muted-foreground">Reported review status</dt><dd>{latestTest?.trust_tier || model.trust_tier || "Not available"}</dd></div>
+          <div><dt className="text-muted-foreground">Run configuration</dt><dd>Not available</dd></div>
+          <div><dt className="text-muted-foreground">Judge model</dt><dd>Not available</dd></div>
+        </dl>
+        <p className="text-sm text-muted-foreground">This is a point-in-time evaluation, not an endorsement or a general recommendation of an AI model or service. Scores do not measure data security or prove ministry outcomes. A customized application, retrieval system, or agent workflow may behave differently.</p>
+        <Link href="/about" className="inline-block text-sm underline underline-offset-4">Read the methodology</Link>
+      </section>
 
       <div className="mb-10"><NewsletterOffer source="model_results" title="Stay informed as new models are evaluated." /></div>
       {/* Overview Section */}

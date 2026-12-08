@@ -20,7 +20,7 @@ interface RecentTestsListProps {
 }
 
 function formatCompletedAt(value?: string): string {
-  if (!value) return "Unknown";
+  if (!value) return "Not available";
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
@@ -52,6 +52,10 @@ function ModelDetails({ item }: { item: RecentTestItem }) {
         </Badge>
         <span className="text-xs text-muted-foreground">{item.model.model_id}</span>
       </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Benchmark / question-set version: {item.test_run.question_set_version || "Not available"}
+        {" · "}Reported review status: {item.test_run.trust_tier || "Not available"}
+      </p>
       {item.model.description && (
         <p className="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
           {item.model.description}

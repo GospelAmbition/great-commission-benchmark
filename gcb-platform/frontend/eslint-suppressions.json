@@ -1,9 +1,4 @@
 {
-  "app/about/about-content.tsx": {
-    "react/no-unescaped-entities": {
-      "count": 1
-    }
-  },
   "app/admin/questions/page.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

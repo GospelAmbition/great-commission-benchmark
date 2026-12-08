@@ -107,12 +107,12 @@ export function Footer() {
             <p>
               A project of{" "}
               <a
-                href="https://gospelambition.org"
+                href="https://gospelambition.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                gospelambition.org
+                Gospel Ambition
               </a>
               .
             </p>
