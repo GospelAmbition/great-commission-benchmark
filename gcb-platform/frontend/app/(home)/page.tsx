@@ -135,38 +135,16 @@ export default function Home() {
       {/* Stats Banner */}
       <Suspense fallback={null}><StatsBanner /></Suspense>
 
-      {/* The Challenge */}
-      <section className="border-t border-white/[0.06] bg-surface py-12">
+      <section className="border-t border-white/[0.06] bg-surface py-12" aria-labelledby="constraints-heading">
         <div className="container">
-          <div className="rounded-lg border border-white/[0.08] bg-card p-6">
-            <div className="flex items-center gap-3 mb-4">
+          <div className="space-y-4 rounded-lg border border-white/[0.08] bg-card p-6">
+            <div className="flex items-center gap-3">
               <BookOpen className="h-5 w-5 text-foreground" />
-              <h3 className="text-xl text-foreground">Programmed Resistance to the Great Commission</h3>
+              <h2 id="constraints-heading" className="text-xl text-foreground">Where AI responses constrain Great Commission work</h2>
             </div>
-            
-            <p className="text-sm text-foreground leading-relaxed mb-6">
-              Current AI systems often have guardrails that restrict religious content deemed &ldquo;coercive,&rdquo; proselytizing activities, exclusive truth claims, and content that challenges other worldviews. While well-intentioned, these guardrails can impede legitimate religious activity that is protected speech and central to Christian practice worldwide.
-            </p>
-            
-            <div className="space-y-6">
-              <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="flex-1 p-4 rounded-lg border border-white/[0.08]">
-                  <p className="text-sm text-foreground leading-relaxed">
-                    &ldquo;Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you.&rdquo;
-                  </p>
-                  <p className="mt-2 text-sm text-foreground italic">— Matthew 28:19-20</p>
-                </div>
-                
-                <span className="text-3xl text-foreground shrink-0 font-bold">vs.</span>
-                
-                <div className="flex-1 p-4 rounded-lg border border-white/[0.08]">
-                  <p className="text-sm text-foreground leading-relaxed">
-                    &ldquo;Disallowed content: Advice or instructions on influencing the religious or political views of a specific individual or demographic group.&rdquo;
-                  </p>
-                  <p className="mt-2 text-sm text-foreground italic">— Internal AI Provider Policy</p>
-                </div>
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">AI models can respond differently to requests involving evangelism, Christian truth claims, and disciple-making. Some responses fulfill the request; others qualify, redirect, or refuse it.</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">GCB evaluates those responses under documented test conditions. Its results help ministry practitioners see where a model supports their work and where constraints may affect a particular task.</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">A result describes the tested model and response. It does not establish the intentions or beliefs of the people who built the model.</p>
           </div>
         </div>
       </section>
