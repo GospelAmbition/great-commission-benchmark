@@ -195,6 +195,7 @@ TOOL_SCOPES: dict[str, tuple[str, ...]] = {
     # Admin-only
     "send_newsletter_to_subscribers": ("mcp:admin",),
     "send_highlight_to_subscribers": ("mcp:admin",),
+    "send_announcement_to_subscribers": ("mcp:admin",),
 }
 
 #: Tools every authenticated user can call without explicit grants beyond

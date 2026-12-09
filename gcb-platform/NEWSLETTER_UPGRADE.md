@@ -224,6 +224,8 @@ Custom HTML requires the MailerLite Advanced plan and a verified sender. Dry run
 check audience readiness without creating a campaign; they do not prove plan,
 sender or domain eligibility. Confirm account footer/address in a real test email.
 
+One-off announcements use `POST /api/admin/newsletter/announcements` and `campaign_type='announcement'` (migration `038`). They do not share newsletter or highlight duplicate records. Identical subject and sanitized HTML are refused per audience by a content hash. There is no `force_resend`. Custom HTML keeps inline styles. Preview text is a hidden preheader because the campaign API still has no preview field.
+
 Campaign creation posts HTML in `emails[].content` and omits `plain_text`.
 MailerLite's current Campaigns API
 ([create a campaign](https://developers.mailerlite.com/docs/campaigns.html#create-a-campaign))

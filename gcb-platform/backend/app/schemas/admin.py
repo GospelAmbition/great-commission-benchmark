@@ -1,6 +1,6 @@
 """Admin API schemas"""
 from typing import Optional, List, Dict, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from uuid import UUID
 from datetime import datetime
 
@@ -465,6 +465,50 @@ class NewsletterSendResponse(BaseModel):
     already_sent: bool = False
     campaign_id: Optional[str] = None
     send_log_id: Optional[UUID] = None
+    message: str
+
+
+class AnnouncementSendRequest(BaseModel):
+    """Send a one-off announcement that is not an insights post."""
+    subject: str = Field(min_length=1, max_length=255)
+    preview_text: str = Field(default="", max_length=255)
+    html: str = Field(min_length=1, max_length=300_000)
+    plain_text: Optional[str] = Field(default=None, max_length=100_000)
+    audience: Literal["test", "production"] = "test"
+    dry_run: bool = True
+    confirm_production_send: bool = False
+
+    @field_validator("subject", "preview_text")
+    @classmethod
+    def collapse_whitespace(cls, value: str) -> str:
+        return " ".join(value.split())
+
+    @field_validator("subject")
+    @classmethod
+    def subject_not_blank(cls, value: str) -> str:
+        if not value:
+            raise ValueError("Subject is required")
+        return value
+
+
+class AnnouncementSendResponse(BaseModel):
+    """Result of an announcement send (or dry run)."""
+    dry_run: bool
+    audience: Literal["test", "production"]
+    campaign_type: Literal["announcement"] = "announcement"
+    subject: str
+    content_hash: str
+    recipient_count: int
+    recipient_count_source: Optional[str] = None
+    target_group_id: Optional[str] = None
+    already_sent: bool = False
+    campaign_id: Optional[str] = None
+    send_log_id: Optional[UUID] = None
+    wrapped_in_frame: bool
+    preview_text_delivery: Literal["html_preheader", "operator_html", "none"]
+    mailerlite_preview_field_set: bool = False
+    plain_text_forwarded: bool = False
+    html: Optional[str] = None
     message: str
 
 

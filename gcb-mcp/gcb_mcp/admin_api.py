@@ -105,6 +105,40 @@ async def send_newsletter_campaign_v2(
     return resp.json()
 
 
+async def send_announcement_campaign(
+    *,
+    subject: str,
+    html: str,
+    preview_text: str = "",
+    plain_text: str | None = None,
+    audience: str = "test",
+    dry_run: bool = True,
+    confirm_production_send: bool = False,
+) -> dict[str, Any]:
+    """POST /api/admin/newsletter/announcements. Does not send newsletter or highlight posts."""
+    url = _admin_url("/newsletter/announcements")
+    payload: dict[str, Any] = {
+        "subject": subject,
+        "html": html,
+        "preview_text": preview_text,
+        "audience": audience,
+        "dry_run": dry_run,
+        "confirm_production_send": confirm_production_send,
+    }
+    if plain_text is not None:
+        payload["plain_text"] = plain_text
+    try:
+        async with httpx.AsyncClient(timeout=90.0) as client:
+            resp = await client.post(url, headers=_headers(), json=payload)
+    except httpx.RequestError as exc:
+        return {"error": "request_failed", "message": str(exc)}
+
+    if not resp.is_success:
+        return _error_response(resp)
+
+    return resp.json()
+
+
 async def list_newsletter_test_recipients(
     *,
     status: str | None = None,

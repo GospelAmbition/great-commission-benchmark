@@ -31,7 +31,11 @@ codex mcp list
 ```
 
 You should see `gcb-mcp` enabled. Existing sessions usually do not gain newly
-configured MCP tools until restarted.
+configured MCP tools until restarted. `send_announcement_to_subscribers` is one
+of those tools: restart this process after pulling it, and apply backend
+migration `038` (`alembic upgrade head`) before calling it. The tool sends a
+one-off announcement and does not replace `send_newsletter_to_subscribers` or
+`send_highlight_to_subscribers`.
 
 ## Stable Cursor entrypoint (optional)
 
