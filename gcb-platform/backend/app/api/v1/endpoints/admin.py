@@ -77,6 +77,8 @@ from app.schemas.admin import (
     NewsletterHtmlPreviewResponse,
     NewsletterSendRequest,
     NewsletterSendResponse,
+    AnnouncementSendRequest,
+    AnnouncementSendResponse,
     NewsletterTestRecipientListItem,
     NewsletterTestRecipientListResponse,
     NewsletterTestRecipientCreateRequest,
@@ -3201,6 +3203,25 @@ async def preview_newsletter_html(
     )
 
 
+@router.post("/newsletter/announcements", response_model=AnnouncementSendResponse)
+async def send_announcement_to_subscribers(
+    request: AnnouncementSendRequest,
+    current_user: User = Depends(require_admin_flexible),
+    db: Session = Depends(get_db),
+):
+    """Send a one-off announcement. Does not use an insights post or newsletter duplicate records."""
+    from app.services.announcement_campaigns import send_announcement
+    from app.services.newsletter_campaigns import CampaignError
+    try:
+        return await send_announcement(db, request, current_user.id)
+    except CampaignError as exc:
+        db.rollback()
+        detail = str(exc)
+        if exc.send_log_id:
+            detail += f" Send log: {exc.send_log_id}"
+        raise HTTPException(status_code=exc.status_code, detail=detail) from exc
+
+
 @router.post("/newsletter/send", response_model=NewsletterSendResponse)
 async def send_newsletter_campaign(
     request: NewsletterSendRequest,
@@ -3246,7 +3267,7 @@ async def refresh_newsletter_send(
 async def list_newsletter_campaign_sends(
     post_id: Optional[UUID] = Query(None, description="Filter by insights post UUID"),
     audience: Optional[str] = Query(None, description="Filter by audience: test or production"),
-    campaign_type: Optional[str] = Query(None, description="Filter by campaign type: newsletter or highlight"),
+    campaign_type: Optional[str] = Query(None, description="Filter by campaign type: newsletter, highlight, or announcement"),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     current_user: User = Depends(require_admin_flexible),
@@ -3272,8 +3293,10 @@ async def list_newsletter_campaign_sends(
         "items": [
             {
                 "id": str(row.id),
-                "post_id": str(row.post_id),
-                "post_title": row.post.title if row.post else None,
+                "post_id": str(row.post_id) if row.post_id else None,
+                "post_title": (row.post.title if row.post else None) or row.subject,
+                "subject": row.subject,
+                "content_hash": row.content_hash,
                 "audience": row.audience,
                 "campaign_type": row.campaign_type,
                 "campaign_id": row.campaign_id,

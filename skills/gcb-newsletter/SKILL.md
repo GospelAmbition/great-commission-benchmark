@@ -1,6 +1,6 @@
 ---
 name: gcb-newsletter
-description: Draft, review, publish, and distribute the monthly Great Commission Benchmark insights newsletter. Use when asked to write a newsletter, monthly digest, email roundup of model tests, send the newsletter to subscribers, or render newsletter HTML. Aligns tone with Great Commission Benchmark model review articles.
+description: Draft, review, publish, and distribute the monthly Great Commission Benchmark insights newsletter, and send one-off announcement emails to subscribers. Use when asked to write a newsletter, monthly digest, email roundup of model tests, send the newsletter to subscribers, send an announcement or webinar invitation, or render newsletter HTML. Aligns tone with Great Commission Benchmark model review articles.
 ---
 
 # Great Commission Benchmark monthly newsletter
@@ -90,6 +90,30 @@ send_newsletter_to_subscribers(post_id="...", dry_run=false) # sends via MailerL
 ```
 
 **Never** call `dry_run=false` until a human has approved the draft and the preview. Sending requires **admin** API access and MailerLite configuration on the server (see backend README).
+
+### 6) One-off announcement (not an insights post)
+
+Use this for a webinar invitation or any other message that is not a newsletter or highlight post. It does not create a blog post, and it does not affect the December highlight or January newsletter duplicate records.
+
+```
+send_announcement_to_subscribers(
+  subject="...",
+  preview_text="...",
+  html="...",
+  plain_text="...",          # optional; not forwarded to MailerLite
+  audience="test",           # or "production"
+  dry_run=true,              # default
+  confirm_production_send=false,
+)
+```
+
+`dry_run=true` is the default. A real production send requires `audience="production"`, `dry_run=false`, and `confirm_production_send=true`. There is no force resend. The same subject and HTML cannot be sent twice to the same audience.
+
+Pass ready-made HTML. Inline styles, tables, and links are kept, including a styled button and a hidden preview block. A fragment is wrapped in the standard email frame without a "View in browser" link. A complete HTML document is not nested in that card; its body is placed back in a plain document after sanitizing. Either way, the unsubscribe link and sponsor footer are included.
+
+MailerLite's campaign API has no preview-text field for custom HTML. Preview text is inserted as a hidden preheader. MailerLite generates the plain-text alternative and rejects a `plain_text` field, so `plain_text` is not forwarded.
+
+**Never** call `dry_run=false` until a human has approved the subject, preview text, and HTML. Do not send to the production audience without that approval.
 
 ## Canonical links for CTAs
 

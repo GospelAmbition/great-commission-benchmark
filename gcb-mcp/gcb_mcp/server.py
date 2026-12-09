@@ -59,6 +59,9 @@ mcp = FastMCP(
         "slugs, URLs, and linked insights. create_model_highlight_draft creates a brief email-first "
         "model Highlight post with a generated header and comparison chart; send_highlight_to_subscribers "
         "sends it to the same newsletter audiences. "
+        "send_announcement_to_subscribers sends a one-off announcement with a custom subject, "
+        "preview text, and HTML body to those audiences. It does not use an insights post and "
+        "does not affect newsletter or highlight duplicate protection. "
         "Authentication: GCB_API_KEY in the MCP environment is optional if "
         "platform.api_key is already set in ~/.gcb-runner/config.json (same file "
         "gcb-runner uses). Tool arguments must be valid JSON: string fields such as "
@@ -3701,6 +3704,62 @@ async def send_highlight_to_subscribers(
         confirm_production_send=confirm_production_send,
         force_resend=force_resend,
         campaign_type="highlight",
+    )
+
+
+@mcp.tool()
+async def send_announcement_to_subscribers(
+    subject: str,
+    html: str,
+    preview_text: str = "",
+    plain_text: str | None = None,
+    audience: str = "test",
+    dry_run: bool = True,
+    confirm_production_send: bool = False,
+) -> dict[str, Any]:
+    """Send a one-off announcement to Great Commission Benchmark newsletter subscribers.
+
+    Use this for a message that is not an insights post, such as a webinar
+    invitation. Pass the subject, preview text, and ready-made HTML yourself.
+    This does not create a blog post and does not interact with newsletter or
+    highlight duplicate protection.
+
+    Call with ``dry_run=true`` first (the default). A production send
+    (``audience='production'`` and ``dry_run=false``) requires
+    ``confirm_production_send=true``. There is no force resend. The same
+    subject and HTML cannot be sent twice to the same audience.
+
+    HTML may include inline styles, tables, and links. A styled button and a
+    hidden preview block are kept. A fragment is wrapped in the standard email
+    frame without a "View in browser" link, because there is no public page.
+    A complete HTML document is not put in that card. Sanitizing unwraps the
+    outer html and body tags, and the body is placed back in a plain document.
+    The unsubscribe link and sponsor footer are added when they are missing.
+
+    MailerLite's campaign API has no preview-text field for custom HTML, so
+    preview text is inserted as a hidden preheader. ``plain_text`` is accepted
+    as a fallback but not forwarded: MailerLite generates the text alternative
+    and rejects a plain_text field on campaign create.
+
+    Args:
+        subject: Email subject. Use the name Great Commission Benchmark in reader-facing copy.
+        html: Ready-made HTML fragment or complete document.
+        preview_text: Inbox preview line. Placed in a hidden preheader.
+        plain_text: Optional plain-text fallback. Not forwarded to MailerLite.
+        audience: ``test`` (default) or ``production``.
+        dry_run: When true (default), validates the audience and returns the prepared HTML without creating a campaign.
+        confirm_production_send: Required for a real production send.
+    """
+    from gcb_mcp.admin_api import send_announcement_campaign  # noqa: PLC0415
+
+    return await send_announcement_campaign(
+        subject=subject,
+        html=html,
+        preview_text=preview_text,
+        plain_text=plain_text,
+        audience=audience,
+        dry_run=dry_run,
+        confirm_production_send=confirm_production_send,
     )
 
 

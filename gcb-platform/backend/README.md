@@ -428,6 +428,22 @@ Recommended operator workflow:
 5. Dry run production audience
 6. Send production audience with `confirm_production_send=true`
 
+One-off announcements (a webinar invitation, for example) do not use an insights post. `POST /api/admin/newsletter/announcements` accepts:
+
+- `subject` (required, max 255 characters)
+- `preview_text` (optional inbox preview line)
+- `html` (required ready-made fragment or complete document)
+- `plain_text` (optional; accepted and not forwarded)
+- `audience` (`"test"` or `"production"`, default `"test"`)
+- `dry_run` (default `true`)
+- `confirm_production_send` (required for a real production send)
+
+There is no `force_resend` and no `post_id`. Sends are stored as `campaign_type="announcement"` with a nullable `post_id`, so they never match newsletter or highlight duplicate protection. The same subject and sanitized HTML cannot be sent twice to the same audience. The guard is a SHA-256 of the stripped subject plus the sanitized operator HTML (before the preheader, frame, and footer). A failed or resolved-as-not-sent attempt can be retried. An in-progress or uncertain attempt must be refreshed first. Changing only the preview text does not allow another send.
+
+`dry_run=true` returns the prepared HTML and does not create a campaign. A fragment is wrapped in the standard email frame without a "View in browser" link, because there is no public page. A complete HTML document is not nested in that card. Sanitizing unwraps the outer `html` and `body` tags, and the body is placed back in a plain document. Both forms include the `{$unsubscribe}` link and the sponsor footer.
+
+Inline styles, tables, and links are kept, including a styled button and a hidden preview block. Scripts, event handlers, and CSS `url()` values are removed. MailerLite's campaign create API (checked 2026-12-09) has no preview field for custom HTML, so preview text is inserted as a hidden preheader and `mailerlite_preview_field_set` is false. Campaign creates still omit `plain_text`; MailerLite generates the text alternative. Migration `038` is required. The process does not run migrations on startup: apply it with `alembic upgrade head` before using the endpoint. Restart the operator's `gcb-mcp` process so `send_announcement_to_subscribers` is loaded.
+
 ### Authentication
 
 - JWT tokens validated via NextAuth v5 (HS256 algorithm)
