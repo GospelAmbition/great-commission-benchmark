@@ -157,8 +157,7 @@ export default function VolunteerPage() {
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">
             Use our Great Commission Benchmark Runner to run benchmark tests on any AI model—including local models, 
-            fine-tuned models, or cloud APIs. Your results will be reviewed by moderators 
-            and added to the public leaderboard.
+            fine-tuned models, or cloud APIs. A moderator reviews your results before they are added to the public leaderboard.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="outline">
@@ -186,16 +185,14 @@ export default function VolunteerPage() {
             <div>
               <CardTitle>Join a Moderation or Advisory Team</CardTitle>
               <CardDescription>
-                Help review submissions, guide the project, and shape the future of the benchmark
+                Review community submissions and spot-check published results
               </CardDescription>
             </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">
-            Join our moderation team to review and approve test submissions, or join our advisory 
-            team to help guide the strategic direction of the Great Commission Benchmark. Your expertise 
-            and time help ensure the quality and integrity of our benchmark results.
+            Join the moderation team to review community submissions before they are published, and to spot-check official results after they are live. Or join the advisory team to help guide the direction of the Great Commission Benchmark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleOpenDialog} variant="brand">

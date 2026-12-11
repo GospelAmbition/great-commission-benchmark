@@ -263,8 +263,8 @@ export default function RunnerPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Upload verified results to the platform leaderboard. Submissions are reviewed 
-              by moderators to ensure benchmark integrity.
+              Upload results for the public leaderboard. A moderator reviews each submission
+              before it is added, because these tests are run outside the platform.
             </p>
           </CardContent>
         </Card>

@@ -367,7 +367,7 @@ export default function DashboardPage() {
                         Upload Your Results
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Upload your exported results here for moderator review and leaderboard inclusion.
+                        Upload your exported results here. A moderator reviews them before they can be added to the leaderboard.
                       </p>
                       <Button 
                         variant="brand" 
