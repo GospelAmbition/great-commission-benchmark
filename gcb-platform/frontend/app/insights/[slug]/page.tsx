@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: InsightParams) {
 
         {/* Title */}
         <h1 className="text-4xl font-bold">{post.title}</h1>
-        <NewsletterButton source="article_header" variant="link" className="mt-3 px-0">Get the Great Commission Benchmark digest</NewsletterButton>
+        <NewsletterButton source="article_header" variant="link" className="mt-3 px-0">Subscribe to Newsletter</NewsletterButton>
       </header>
 
       {/* Featured Image */}

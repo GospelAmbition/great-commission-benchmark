@@ -21,6 +21,6 @@ it('renders both article offers without requiring article content edits', async 
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ title: 'Example insight', content: 'Article body', categories: [], published_at: '2026-09-08', updated_at: '2026-09-08' }) });
   render(await BlogPostPage({ params: Promise.resolve({ slug: 'example' }) }));
   expect(screen.getByRole('heading', { name: 'Example insight' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Get the Great Commission Benchmark digest' })).toHaveAttribute('href', '/newsletter?source=article_header');
+  expect(screen.getByRole('link', { name: 'Subscribe to Newsletter' })).toHaveAttribute('href', '/newsletter?source=article_header');
   expect(screen.getByRole('link', { name: 'Subscribe' })).toHaveAttribute('href', '/newsletter?source=article_end');
 });

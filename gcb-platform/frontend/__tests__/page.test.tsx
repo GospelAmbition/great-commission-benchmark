@@ -41,4 +41,13 @@ describe('Home Page', () => {
     render(await Home());
     expect(screen.getByRole('link', { name: /view all recent tests/i })).toHaveAttribute('href', '/recent-tests');
   });
+
+  it('leads with the leaderboard and a short newsletter signup', async () => {
+    render(await Home());
+    const leaderboard = screen.getByRole('link', { name: /view the full leaderboard/i });
+    const newsletter = screen.getByRole('link', { name: 'Subscribe to Newsletter' });
+    expect(leaderboard).toHaveAttribute('href', '/leaderboard');
+    expect(newsletter).toHaveAttribute('href', '/newsletter?source=home_hero');
+    expect(leaderboard.compareDocumentPosition(newsletter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
