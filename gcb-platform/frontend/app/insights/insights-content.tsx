@@ -546,7 +546,7 @@ export function InsightsHeader() {
           Practical guides, insights, and resources for Christian missionaries and outreach workers 
           navigating AI guardrails in their ministry work.
         </p>
-        <NewsletterButton source="insights_header" className="mt-4">Get the Great Commission Benchmark digest</NewsletterButton>
+        <NewsletterButton source="insights_header" className="mt-4">Subscribe to Newsletter</NewsletterButton>
       </div>
 
       {/* Guardrails Animation - positioned on right */}
