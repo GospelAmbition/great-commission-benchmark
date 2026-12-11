@@ -126,7 +126,7 @@ export function buildDatasetSchema(options?: {
         unitText: "percent",
       },
     ],
-    measurementTechnique: "Standardized benchmark questions evaluated by trained moderators",
+    measurementTechnique: "Standardized benchmark questions scored by an LLM judge, with human spot checks of published results",
   };
 }
 
