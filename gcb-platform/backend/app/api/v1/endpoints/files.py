@@ -2,10 +2,10 @@
 
 Railway buckets are private by design and don't support public ACLs.
 This endpoint proxies file requests, fetching from S3 with credentials
-and streaming the content to the client.
+and returning the content to the client.
 """
 from fastapi import APIRouter, HTTPException, Path
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 
 from app.services.storage import get_file
 
@@ -15,7 +15,7 @@ router = APIRouter()
 @router.get("/{file_path:path}")
 async def serve_file(
     file_path: str = Path(..., description="Path to the file in storage")
-) -> StreamingResponse:
+) -> Response:
     """
     Serve a file from storage.
     
