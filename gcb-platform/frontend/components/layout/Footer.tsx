@@ -3,6 +3,7 @@
 import { NewsletterOffer } from "@/components/marketing/NewsletterOffer";
 import Link from "next/link";
 import { AuthLink } from "@/components/ui/auth-link";
+import { BrandMark } from "./BrandMark";
 
 export function Footer() {
   return (
@@ -93,11 +94,7 @@ export function Footer() {
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div
-                className="h-6 w-1.5 shrink-0 rounded shadow-[0_0_10px_rgba(220,38,38,0.2)]"
-                style={{ background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)' }}
-                aria-hidden="true"
-              />
+              <BrandMark />
               <span className="font-medium text-foreground/80">Great Commission Benchmark</span>
             </div>
             <span className="hidden sm:inline text-muted-foreground/50">•</span>
