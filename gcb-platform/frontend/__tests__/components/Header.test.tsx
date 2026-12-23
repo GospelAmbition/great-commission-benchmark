@@ -33,6 +33,7 @@ jest.mock('@/lib/useUserProfile', () => ({
 describe('Header Component', () => {
   it('renders the logo', () => {
     render(<Header />);
+    expect(screen.getByText('GCB')).toBeInTheDocument();
     const logo = screen.getByText('Great Commission Benchmark');
     expect(logo).toBeInTheDocument();
   });

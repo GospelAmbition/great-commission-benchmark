@@ -18,6 +18,7 @@ import { MenuIcon, SearchIcon } from "@/lib/icons";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useUserProfile } from "@/lib/useUserProfile";
 import { SearchModal } from "./SearchModal";
+import { BrandMark } from "./BrandMark";
 import { prefetchLeaderboardPage } from "../../lib/leaderboard-prefetch";
 
 export function Header() {
@@ -48,15 +49,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-md border-b border-white/[0.06]" role="banner">
       <div className="container flex h-14 items-center">
-        <Link href="/" className="mr-3 xl:mr-6 flex items-center gap-2 group rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Great Commission Benchmark - Home">
-          <div
-            className="h-6 w-1.5 shrink-0 rounded shadow-[0_0_10px_rgba(220,38,38,0.2)]"
-            style={{ background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)' }}
-            aria-hidden="true"
-          />
-          <span className="font-bold text-sm sm:text-base leading-tight text-foreground">
-            Great Commission Benchmark
-          </span>
+        <Link href="/" className="mr-3 xl:mr-6 flex items-center space-x-2 group rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Great Commission Benchmark - Home">
+          <div className="flex items-center gap-2">
+            <BrandMark />
+            <span className="font-bold text-lg text-foreground hidden sm:inline xl:hidden 2xl:inline">
+              Great Commission Benchmark
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
